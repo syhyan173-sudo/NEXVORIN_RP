@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="style.css?v=4" rel="stylesheet">
+    <script src="js/viewport-scale.js?v=1"></script>
+    <script src="js/jquery-3.4.1.min.js"></script>
+    <script src="js/kuyland-bridge.js?v=4"></script>
+    <script src="js/shops.js"></script>
+    <title>Toko Pakaian - SkinCreator</title>
+    <script>
+        if (typeof mta === 'undefined') {
+            window.mta = { triggerEvent: function() {} };
+        }
+        function changeCategorie(e) {
+            var c1 = document.getElementById("c1");
+            var c2 = document.getElementById("c2");
+            var c3 = document.getElementById("c3");
+            var c4 = document.getElementById("c4");
+            var tabs = [c1, c2, c3, c4];
+            tabs.forEach(function(el) {
+                if (el) {
+                    el.classList.remove("selected");
+                    if (el.parentElement) el.parentElement.classList.remove("active");
+                }
+            });
+
+            var map = {
+                shirts: ["shirts", c4],
+                pants: ["pants", c3],
+                shoes: ["shoes", c2],
+                acessories: ["acessories", c1],
+                shirtsf: ["shirtsf", c4],
+                pantsf: ["pantsf", c3],
+                shoesf: ["shoesf", c2],
+                acessoriesf: ["acessoriesf", c1]
+            };
+
+            var isFemale = e.endsWith("f");
+            var sections = isFemale
+                ? ["shirtsf", "pantsf", "shoesf", "acessoriesf"]
+                : ["shirts", "pants", "shoes", "acessories"];
+
+            sections.forEach(function(id) {
+                var sec = document.getElementById(id);
+                if (sec) sec.style.display = (id === e) ? "block" : "none";
+            });
+
+            if (map[e] && map[e][1]) {
+                map[e][1].classList.add("selected");
+                if (map[e][1].parentElement) map[e][1].parentElement.classList.add("active");
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="styleCreator">
+        <div class="styleCreatorHead">
+            <div class="header-row">
+                <div class="brand-head">
+                    <div class="head-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <path d="M16 10a4 4 0 0 1-8 0"></path>
+                        </svg>
+                    </div>
+                    <div class="title">
+                        <label>Toko Pakaian</label>
+                        <span class="subtitle">Pilih kategori pakaian</span>
+                    </div>
+                </div>
+                <span class="Price" id="Prices">Total $0</span>
+            </div>
+            <div class="category-tabs">
+                <button type="button" class="cat-tab active" onclick='changeCategorie("shirts");changeCategorie("shirtsf");'>
+                    <span id="c4" class="tab-ico selected" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"></path>
+                        </svg>
+                    </span>
+                    <span>Atasan</span>
+                </button>
+                <button type="button" class="cat-tab" onclick='changeCategorie("pants");changeCategorie("pantsf");'>
+                    <span id="c3" class="tab-ico" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 3h12l1 18h-5l-2-10-2 10H5L6 3z"></path>
+                            <line x1="6" y1="7" x2="18" y2="7"></line>
+                        </svg>
+                    </span>
+                    <span>Bawahan</span>
+                </button>
+                <button type="button" class="cat-tab" onclick='changeCategorie("shoes");changeCategorie("shoesf");'>
+                    <span id="c2" class="tab-ico" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 16v2a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-1c0-1.7-1.3-3-3-3h-2l-3-5H9l-1 4-3 1a2 2 0 0 0-2 2z"></path>
+                            <line x1="3" y1="17" x2="21" y2="17"></line>
+                        </svg>
+                    </span>
+                    <span>Sepatu</span>
+                </button>
+                <button type="button" class="cat-tab" onclick='changeCategorie("acessories");changeCategorie("acessoriesf");'>
+                    <span id="c1" class="tab-ico" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="6"></circle>
+                            <path d="M9 6V3h6v3"></path>
+                            <path d="M9 18v3h6v-3"></path>
+                            <polyline points="12 9 12 12 14 13"></polyline>
+                        </svg>
+                    </span>
+                    <span>Aksesoris</span>
+                </button>
+            </div>
+        </div>
+
+        <div id="appshops">
+            <div class="show" id="shopMale">
+                <div class="show bloque" id="shirts">
+                    <div class="divisor" v-for="list in [
+                        {items: Camiseta1, key: 'Camiseta1'},
+                        {items: Camiseta2, key: 'Camiseta2'},
+                        {items: Camiseta3, key: 'Camiseta3'},
+                        {items: Camiseta4, key: 'Camiseta4'}
+                    ]">
+                        <div class="input" v-for="item in list.items">
+                            <div class="label-row">
+                                <div class="label">{{item.label}}</div>
+                                <span class="range-badge">{{item.default}} / {{item.max}}</span>
+                            </div>
+                            <div class="type-range">
+                                <a class="arrow arrow-left" href="#" :id="list.key + '-left'" aria-label="Kurangi">&nbsp;</a>
+                                <input :class="item.id" :max="item.max" :min="item.min" :value="item.default" type="range">
+                                <a class="arrow arrow-right" href="#" :id="list.key + '-right'" aria-label="Tambah">&nbsp;</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="show bloque" id="pants">
+                    <div class="divisor" v-for="list in [
+                        {items: Calca1, key: 'Calca1'},
+                        {items: Calca2, key: 'Calca2'},
+                        {items: Calca3, key: 'Calca3'},
+                        {items: Calca4, key: 'Calca4'},
+                        {items: Calca5, key: 'Calca5'},
+                        {items: Calca6, key: 'Calca6'},
+                        {items: Calca7, key: 'Calca7'}
+                    ]">
+                        <div class="input" v-for="item in list.items">
+                            <div class="label-row">
+                                <div class="label">{{item.label}}</div>
+                                <span class="range-badge">{{item.default}} / {{item.max}}</span>
+                            </div>
+                            <div class="type-range">
+                                <a class="arrow arrow-left" href="#" :id="list.key + '-left'" aria-label="Kurangi">&nbsp;</a>
+                                <input :class="item.id" :max="item.max" :min="item.min" :value="item.default" type="range">
+                                <a class="arrow arrow-right" href="#" :id="list.key + '-right'" aria-label="Tambah">&nbsp;</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="show bloque" id="shoes">
+                    <div class="divisor" v-for="list in [
+                        {items: Sapato1, key: 'Sapatos1'},
+                        {items: Sapato2, key: 'Sapatos2'},
+                        {items: Sapato3, key: 'Sapatos3'},
+                        {items: Sapato4, key: 'Sapatos4'},
+                        {items: Sapato5, key: 'Sapatos5'},
+                        {items: Sapato6, key: 'Sapatos6'},
+                        {items: Sapato7, key: 'Sapatos7'}
+                    ]">
+                        <div class="input" v-for="item in list.items">
+                            <div class="label-row">
+                                <div class="label">{{item.label}}</div>
+                                <span class="range-badge">{{item.default}} / {{item.max}}</span>
+                            </div>
+                            <div class="type-range">
+                                <a class="arrow arrow-left" href="#" :id="list.key + '-left'" aria-label="Kurangi">&nbsp;</a>
+                                <input :class="item.id" :max="item.max" :min="item.min" :value="item.default" type="range">
+                                <a class="arrow arrow-right" href="#" :id="list.key + '-right'" aria-label="Tambah">&nbsp;</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="show bloque" id="acessories">
+                    <div class="divisor" v-for="list in [
+                        {items: Acessorios10, key: 'Mochila'},
+                        {items: Acessorios11, key: 'relogio1'},
+                        {items: Acessorios12, key: 'relogio2'},
+                        {items: Acessorios1, key: 'Brinco1'},
+                        {items: Acessorios2, key: 'Brinco2'},
+                        {items: Acessorios3, key: 'Brinco3'},
+                        {items: Acessorios4, key: 'Brinco4'},
+                        {items: Acessorios13, key: 'mascara1'},
+                        {items: Acessorios14, key: 'mascara2'},
+                        {items: Acessorios5, key: 'hat'},
+                        {items: Acessorios6, key: 'corrente'},
+                        {items: Acessorios7, key: 'colete'},
+                        {items: Acessorios8, key: 'oculos1'},
+                        {items: Acessorios9, key: 'oculos2'}
+                    ]">
+                        <div class="input" v-for="item in list.items">
+                            <div class="label-row">
+                                <div class="label">{{item.label}}</div>
+                                <span class="range-badge">{{item.default}} / {{item.max}}</span>
+                            </div>
+                            <div class="type-range">
+                                <a class="arrow arrow-left" href="#" :id="list.key + '-left'" aria-label="Kurangi">&nbsp;</a>
+                                <input :class="item.id" :max="item.max" :min="item.min" :value="item.default" type="range">
+                                <a class="arrow arrow-right" href="#" :id="list.key + '-right'" aria-label="Tambah">&nbsp;</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hide" id="shopFemale">
+                <div class="show bloque" id="shirtsf">
+                    <div class="divisor" v-for="list in [
+                        {items: Camisetaf1, key: 'Camisetaf1'},
+                        {items: Camisetaf2, key: 'Camisetaf2'},
+                        {items: Camisetaf3, key: 'Camisetaf3'},
+                        {items: Camisetaf4, key: 'Camisetaf4'},
+                        {items: Camisetaf5, key: 'Camisetaf5'},
+                        {items: Camisetaf6, key: 'Camisetaf6'}
+                    ]">
+                        <div class="input" v-for="item in list.items">
+                            <div class="label-row">
+                                <div class="label">{{item.label}}</div>
+                                <span class="range-badge">{{item.default}} / {{item.max}}</span>
+                            </div>
+                            <div class="type-range">
+                                <a class="arrow arrow-left" href="#" :id="list.key + '-left'" aria-label="Kurangi">&nbsp;</a>
+                                <input :class="item.id" :max="item.max" :min="item.min" :value="item.default" type="range">
+                                <a class="arrow arrow-right" href="#" :id="list.key + '-right'" aria-label="Tambah">&nbsp;</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="show bloque" id="pantsf">
+                    <div class="divisor" v-for="list in [
+                        {items: Calcaf1, key: 'Calcaf1'},
+                        {items: Calcaf2, key: 'Calcaf2'},
+                        {items: Calcaf3, key: 'Calcaf3'},
+                        {items: Calcaf4, key: 'Calcaf4'},
+                        {items: Calcaf5, key: 'Calcaf5'},
+                        {items: Calcaf6, key: 'Calcaf6'}
+                    ]">
+                        <div class="input" v-for="item in list.items">
+                            <div class="label-row">
+                                <div class="label">{{item.label}}</div>
+                                <span class="range-badge">{{item.default}} / {{item.max}}</span>
+                            </div>
+                            <div class="type-range">
+                                <a class="arrow arrow-left" href="#" :id="list.key + '-left'" aria-label="Kurangi">&nbsp;</a>
+                                <input :class="item.id" :max="item.max" :min="item.min" :value="item.default" type="range">
+                                <a class="arrow arrow-right" href="#" :id="list.key + '-right'" aria-label="Tambah">&nbsp;</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="show bloque" id="shoesf">
+                    <div class="divisor" v-for="list in [
+                        {items: Sapatof1, key: 'Sapatof1'},
+                        {items: Sapatof2, key: 'Sapatof2'},
+                        {items: Sapatof3, key: 'Sapatof3'},
+                        {items: Sapatof4, key: 'Sapatof4'},
+                        {items: Sapatof5, key: 'Sapatof5'},
+                        {items: Sapatof6, key: 'Sapatof6'},
+                        {items: Sapatof7, key: 'Sapatof7'}
+                    ]">
+                        <div class="input" v-for="item in list.items">
+                            <div class="label-row">
+                                <div class="label">{{item.label}}</div>
+                                <span class="range-badge">{{item.default}} / {{item.max}}</span>
+                            </div>
+                            <div class="type-range">
+                                <a class="arrow arrow-left" href="#" :id="list.key + '-left'" aria-label="Kurangi">&nbsp;</a>
+                                <input :class="item.id" :max="item.max" :min="item.min" :value="item.default" type="range">
+                                <a class="arrow arrow-right" href="#" :id="list.key + '-right'" aria-label="Tambah">&nbsp;</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="show bloque" id="acessoriesf">
+                    <div class="divisor" v-for="list in [
+                        {items: Acessoriosf1, key: 'Mochilaf'},
+                        {items: Acessoriosf2, key: 'relogiof1'},
+                        {items: Acessoriosf3, key: 'relogiof2'},
+                        {items: Acessoriosf4, key: 'brincof1'},
+                        {items: Acessoriosf5, key: 'brincof2'},
+                        {items: Acessoriosf6, key: 'brincof3'},
+                        {items: Acessoriosf7, key: 'brincof4'},
+                        {items: Acessoriosf8, key: 'mascaraf1'},
+                        {items: Acessoriosf9, key: 'mascaraf2'}
+                    ]">
+                        <div class="input" v-for="item in list.items">
+                            <div class="label-row">
+                                <div class="label">{{item.label}}</div>
+                                <span class="range-badge">{{item.default}} / {{item.max}}</span>
+                            </div>
+                            <div class="type-range">
+                                <a class="arrow arrow-left" href="#" :id="list.key + '-left'" aria-label="Kurangi">&nbsp;</a>
+                                <input :class="item.id" :max="item.max" :min="item.min" :value="item.default" type="range">
+                                <a class="arrow arrow-right" href="#" :id="list.key + '-right'" aria-label="Tambah">&nbsp;</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="shop-actions">
+        <button type="button" class="submit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>Beli &amp; Simpan</span>
+        </button>
+        <button type="button" class="submit cancel-btn" onclick="cancelShop()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+            <span>Batal</span>
+        </button>
+    </div>
+
+    <div class="rotation">
+        <button type="button" class="button rotate-btn" data-rotate="-45" title="Putar Kiri (-45°)" aria-label="Putar karakter ke kiri">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+                <path d="M3 3v5h5"></path>
+            </svg>
+        </button>
+        <button type="button" class="cam-cycle-btn" id="ccCamCycleBtn" title="Ganti Fokus Kamera" aria-label="Ganti posisi kamera">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                <circle cx="12" cy="13" r="4"></circle>
+            </svg>
+            <span id="ccCamCycleLabel">Badan</span>
+        </button>
+        <button type="button" class="button rotate-btn" data-rotate="45" title="Putar Kanan (+45°)" aria-label="Putar karakter ke kanan">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12a9 9 0 1 1-3-6.7L21 8"></path>
+                <path d="M21 3v5h-5"></path>
+            </svg>
+        </button>
+    </div>
+
+    <div class="confirmation popup">
+        <div class="popup-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+        </div>
+        <p id="ccConfirmText">Apakah Anda yakin ingin membeli pakaian ini seharga $0?</p>
+        <div class="buttons">
+            <div class="button yes" onclick="confirmBuy()" role="button" tabindex="0">Ya</div>
+            <div class="button no" role="button" tabindex="0">Tidak</div>
+        </div>
+    </div>
+
+    <script>
+        function confirmBuy() {
+            mta.triggerEvent("HG->confirmBuyClothes");
+        }
+        function cancelShop() {
+            if (window.KuylandBridge) window.KuylandBridge.emit("customchar:cancel");
+        }
+    </script>
+    <script src="js/vue.min.js"></script>
+    <script src="js/vueshops.js"></script>
+</body>
+</html>

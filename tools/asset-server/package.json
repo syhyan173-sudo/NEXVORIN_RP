@@ -1,0 +1,14 @@
+{
+  "name": "kuyland-sampx-asset-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Zero-dependency HTTP asset server for Kuyland Roleplay sampx models",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check config.js && node --check resolver.js && node --check server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
