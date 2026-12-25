@@ -799,41 +799,13 @@ Dialog:NewCharGender(playerid, response, listitem, inputtext[])
 	{
 		case 0:
 		{
-			static randmodel;
-			randmodel = __g_RandomSkinMale[random(sizeof(__g_RandomSkinMale))];
 			AccountData[playerid][pGender] = 1;
-			AccountData[playerid][pSkin] = randmodel;
-			SetPlayerHealthEx(playerid, 100.0);
-			SetPlayerArmourEx(playerid, 0.0);
-			SetPlayerSkin(playerid, AccountData[playerid][pSkin]);
-			ShowTDN(playerid, NOTIFICATION_SUCCESS, "Pembuatan karakter berhasil dilakukan!");
-
-			SetPlayerCameraPos(playerid, 642.535644, -2237.217285, 143.806137);
-			SetPlayerCameraLookAt(playerid, 523.445556, -1929.099853, 0.045935);
-			InterpolateCameraPos(playerid,642.535644, -2237.217285, 143.806137, 523.445556, -1929.099853, 143.806137,50000,CAMERA_MOVE);
-
-			Dialog_Show(playerid, "SelectionRegSpawn", DIALOG_STYLE_TABLIST_HEADERS, ""NEXVORIN"Nexvorin Roleplay "WHITE"- Pilih Lokasi Spawn", 
-			"Titik spawn\tDetail\tLokasi\n\
-			Los Santos International Airport\tAnda spawn di bandara\tLos Santos (LS)", "Pilih", "");
+			return CustomChar_OpenForRegistration(playerid);
 		}
 		case 1:
 		{
-			static randmodel;
-			randmodel = __g_RandomSkinFemale[random(sizeof(__g_RandomSkinFemale))];
 			AccountData[playerid][pGender] = 2;
-			AccountData[playerid][pSkin] = randmodel;
-			SetPlayerHealthEx(playerid, 100.0);
-			SetPlayerArmourEx(playerid, 0.0);
-			SetPlayerSkin(playerid, AccountData[playerid][pSkin]);
-			ShowTDN(playerid, NOTIFICATION_SUCCESS, "Pembuatan karakter berhasil dilakukan!");
-
-			SetPlayerCameraPos(playerid, 642.535644, -2237.217285, 143.806137);
-			SetPlayerCameraLookAt(playerid, 523.445556, -1929.099853, 0.045935);
-			InterpolateCameraPos(playerid,642.535644, -2237.217285, 143.806137, 523.445556, -1929.099853, 143.806137,50000,CAMERA_MOVE);
-			
-			Dialog_Show(playerid, "SelectionRegSpawn", DIALOG_STYLE_TABLIST_HEADERS, ""NEXVORIN"Nexvorin Roleplay "WHITE"- Pilih Lokasi Spawn", 
-			"Titik spawn\tDetail\tLokasi\n\
-			Los Santos International Airport\tAnda spawn di bandara\tLos Santos (LS)", "Pilih", "");
+			return CustomChar_OpenForRegistration(playerid);
 		}
 	}
 	return 1;

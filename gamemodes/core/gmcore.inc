@@ -24,6 +24,7 @@
 
 #include "core/toys/toys"
 #include "core/clothes/clothes"
+#include "core/custom_char/custom_char"
 #include "core/systems/systems_clothesshop"
 #include "core/systems/systems_noclip"
 

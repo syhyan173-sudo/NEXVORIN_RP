@@ -233,6 +233,8 @@ public LoadCharacterData(playerid)
 		mysql_format(g_SQL, string, sizeof(string), "SELECT * FROM `player_clothes` WHERE `Owner`=%d", AccountData[playerid][pID]);
 		mysql_pquery(g_SQL, string, "LoadPlayerClothes", "i", playerid);
 
+		CustomChar_LoadPlayer(playerid);
+
 		mysql_format(g_SQL, string, sizeof(string), "SELECT * FROM `player_toys` WHERE `Owner`='%e' LIMIT 1", AccountData[playerid][pName]);
 		mysql_pquery(g_SQL, string, "LoadPlayerFashion", "i", playerid);
 		

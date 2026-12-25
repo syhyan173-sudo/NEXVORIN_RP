@@ -145,6 +145,9 @@ ShowClothesShopUI(playerid, type = CLOTH_SKIN)
     if(!IsPlayerConnected(playerid))
         return 0;
 
+    if(CustomChar_CanOpenShop(playerid))
+        return CustomChar_OpenShopInPlace(playerid);
+
     if(!ClothesBrowserReady[playerid])
         return ShowTDN(playerid, NOTIFICATION_ERROR, "UI Pakaian belum siap. Pastikan CEF client aktif lalu coba lagi.");
 
@@ -171,6 +174,9 @@ HideClothesShopUI(playerid)
 {
     if(!IsPlayerConnected(playerid))
         return 0;
+
+    if(CustomChar_IsShopOpen(playerid))
+        return CustomChar_CloseShopInPlace(playerid, false);
 
     new wasOpen = ClothesUIOpen[playerid];
 

@@ -62,11 +62,20 @@
 
 #define NEWBIE_CEF_BROWSER			200
 
+#define CEF_RESOURCE_CUSTOMCHAR		"custom-clothes"
+#define CEF_URL_CUSTOMCHAR_CREATOR	"http://YOUR_SERVER_IP:7877/ui/custom-clothes/ui.html"
+#define CEF_URL_CUSTOMCHAR_SHOP		"http://YOUR_SERVER_IP:7877/ui/custom-clothes/shop.html"
+#define CEF_URL_CUSTOMCHAR_BARBER	"http://YOUR_SERVER_IP:7877/ui/custom-clothes/barber.html"
+#define CEF_URL_CUSTOMCHAR_TATTOO	"http://YOUR_SERVER_IP:7877/ui/custom-clothes/tatto.html"
+#define CEF_URL_CUSTOMCHAR_POLICE	"http://YOUR_SERVER_IP:7877/ui/custom-clothes/police.html"
+#define CUSTOMCHAR_CEF_BROWSER		202
+
 native CEF_AddResource(const resource[]);
 native CEF_CreateBrowser(playerid, browserid, const url[], bool:focused, bool:controls_chat = true, Float:width = 0.0, Float:height = 0.0);
 native CEF_DestroyBrowser(playerid, browserid);
 native CEF_SetBrowserVisible(playerid, browserid, bool:visible);
 native CEF_FocusBrowser(playerid, browserid, bool:focused);
+native CEF_LoadUrl(playerid, browserid, const url[]);
 native CEF_EmitEvent(playerid, browserid, const eventname[], ...);
 native CEF_RegisterEvent(const eventname[], const callback[], ...);
 

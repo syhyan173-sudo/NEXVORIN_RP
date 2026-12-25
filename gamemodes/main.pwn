@@ -6,6 +6,8 @@
 #define YSI_NO_HEAP_MALLOC
 
 #include <open.mp>
+#include <sampx>
+#include <sampx_char>
 #include <sscanf2>
 #include <streamer>
 #include <a_mysql>
@@ -709,6 +711,8 @@ public OnGameModeInit()
 	mysql_tquery(g_SQL, "SELECT * FROM `workshop`", "Workshop_Load");
 	mysql_tquery(g_SQL, "SELECT * FROM `workshop_brankas`", "LoadWorkshopBrankas");
 	GarageCefCreateTable();
+	CustomChar_Init();
+	CustomChar_CreateTables();
 
 	new gmtxt[128];
 	format(gmtxt, sizeof(gmtxt), "name %s", TEXT_HOSTNAME);
@@ -1319,6 +1323,7 @@ public OnPlayerDisconnect(playerid, reason)
 
 	if(AccountData[playerid][IsLoggedIn])
 	{
+		CustomChar_RestoreForDisconnect(playerid);
 		if(AVC_PConnected[playerid])
 		{
 			UpdateAccountData(playerid);
@@ -1432,6 +1437,8 @@ public OnPlayerSpawn(playerid)
 		return KickEx(playerid);
 	}
 
+	if(CustomChar_HandleRegSpawn(playerid)) return 1;
+
 	if(GetPlayerSkin(playerid) == 0)
 	{
 		AccountData[playerid][pSkin] = 1;
@@ -1525,6 +1532,7 @@ public OnPlayerSpawn(playerid)
 		SetCameraBehindPlayer(playerid);
 		TogglePlayerControllable(playerid, false);
 		SetPlayerSpawn(playerid);
+		CustomChar_OnPlayerSpawn(playerid);
 		LoadAnims(playerid);
 
 		ShowAmmoTD(playerid);
@@ -1653,6 +1661,7 @@ public UnfreezeEvent(playerid)
 		SetCameraBehindPlayer(playerid);
 		TogglePlayerControllable(playerid, false);
 		SetPlayerSpawn(playerid);
+		CustomChar_OnPlayerSpawn(playerid);
 		LoadAnims(playerid);
 
 		SetPlayerSkillLevel(playerid, WEAPONSKILL_PISTOL, 1);
@@ -2895,7 +2904,7 @@ stock Impl_OnPlayerStateChange(playerid, newstate, oldstate)
 {
 	if(newstate != _:PLAYER_STATE_NONE && newstate != _:PLAYER_STATE_SPECTATING)
 	{
-		if(!AVC_PConnected[playerid])
+		if(!AVC_PConnected[playerid] && !CustomChar_IsRegStudio(playerid))
 		{
 			SendClientMessage(playerid, Y_RED, "[AntiCheat] {DBD7D2}You were kicked from the server on suspicion Fake Login. "YELLOW"[SCN]");
 			return KickEx(playerid);

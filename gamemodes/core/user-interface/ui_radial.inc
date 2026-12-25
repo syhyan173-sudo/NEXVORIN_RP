@@ -222,6 +222,7 @@ public CefInitStep(playerid, step, session)
 		case 27: NotifCamOnCefInitialize(playerid, true);
 		case 30:
 		{
+			CustomCharOnCefInitialize(playerid, true);
 			HideNativeHUD(playerid);
 			CEF_CreateBrowser(playerid, RADIAL_CEF_BROWSER, CEF_URL_RADIAL, false, true);
 			CEF_SetBrowserVisible(playerid, RADIAL_CEF_BROWSER, false);
@@ -280,6 +281,7 @@ public OnCefInitialize(playerid, bool:success, E_CEF_INIT_REASON:reason, const m
 		AnnounceUIOnCefInitialize(playerid, success);
 		WarnUIOnCefInitialize(playerid, success);
 		BanUIOnCefInitialize(playerid, success);
+		CustomCharOnCefInitialize(playerid, success);
 		return 1;
 	}
 
@@ -323,6 +325,7 @@ public OnCefBrowserCreated(playerid, browserid, status_code)
 
 	if(browserid == AUTH_CEF_BROWSER) return AuthBrowserCreated(playerid);
 	if(browserid == DOCS_CEF_BROWSER) return DocsOnBrowserCreated(playerid);
+	if(browserid == CUSTOMCHAR_CEF_BROWSER) return CustomCharOnBrowserCreated(playerid);
 
 	if(browserid != RADIAL_CEF_BROWSER) return 1;
 
