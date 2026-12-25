@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="style.css?v=4" rel="stylesheet">
+    <script src="js/viewport-scale.js?v=1"></script>
+    <script src="js/jquery-3.4.1.min.js"></script>
+    <script src="js/kuyland-bridge.js?v=4"></script>
+    <script src="js/tattos.js"></script>
+    <title>Studio Tato - SkinCreator</title>
+</head>
+<body>
+    <div class="styleCreator">
+        <div class="styleCreatorHead">
+            <div class="header-row">
+                <div class="brand-head">
+                    <div class="head-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                            <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                            <path d="M2 2l7.586 7.586"></path>
+                            <circle cx="11" cy="11" r="2"></circle>
+                        </svg>
+                    </div>
+                    <div class="title">
+                        <label>Studio Tato</label>
+                        <span class="subtitle">Pilih area tubuh untuk tato</span>
+                    </div>
+                </div>
+                <span class="Price" id="Prices">Total $0</span>
+            </div>
+            <div class="category-tabs tabs-text tabs-5">
+                <button type="button" class="cat-tab active" onclick="filterTattoCat('all', this)">Semua</button>
+                <button type="button" class="cat-tab" onclick="filterTattoCat('arms', this)">Lengan</button>
+                <button type="button" class="cat-tab" onclick="filterTattoCat('legs', this)">Kaki</button>
+                <button type="button" class="cat-tab" onclick="filterTattoCat('chest', this)">Dada</button>
+                <button type="button" class="cat-tab" onclick="filterTattoCat('back', this)">Punggung</button>
+            </div>
+        </div>
+
+        <div id="apptattos">
+            <div id="FemaleGender" style="display: none;">
+                <div class="bloque show" id="style">
+                    <div class="divisor" data-cat="legs" v-for="list in [
+                        {items: TattoPernaEsquerdaF, key: 'pernaef', cam: 5},
+                        {items: TattoPernaDireitaF, key: 'pernadf', cam: 6}
+                    ]">
+                        <div class="input" v-for="item in list.items">
+                            <div class="label-row">
+                                <div class="label">{{item.label}}</div>
+                                <span class="range-badge">{{item.default}} / {{item.max}}</span>
+                            </div>
+                            <div class="type-range" :data-cam="list.cam">
+                                <a class="arrow arrow-left" href="#" :id="list.key + '-left-tatto'" aria-label="Kurangi">&nbsp;</a>
+                                <input :class="item.id" :max="item.max" :min="item.min" :value="item.default" type="range">
+                                <a class="arrow arrow-right" href="#" :id="list.key + '-right-tatto'" aria-label="Tambah">&nbsp;</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="divisor" data-cat="arms" v-for="list in [
+                        {items: TattoBracoEsquerdoF, key: 'bracoef', cam: 2},
+                        {items: TattoBracoDireitoF, key: 'bracodf', cam: 3}
+                    ]">
+                        <div class="input" v-for="item in list.items">
+                            <div class="label-row">
+                                <div class="label">{{item.label}}</div>
+                                <span class="range-badge">{{item.default}} / {{item.max}}</span>
+                            </div>
+                            <div class="type-range" :data-cam="list.cam">
+                                <a class="arrow arrow-left" href="#" :id="list.key + '-left-tatto'" aria-label="Kurangi">&nbsp;</a>
+                                <input :class="item.id" :max="item.max" :min="item.min" :value="item.default" type="range">
+                                <a class="arrow arrow-right" href="#" :id="list.key + '-right-tatto'" aria-label="Tambah">&nbsp;</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="divisor" data-cat="back" v-for="list in [
+                        {items: TattoCostasF, key: 'costasf', cam: 8}
+                    ]">
+                        <div class="input" v-for="item in list.items">
+                            <div class="label-row">
+                                <div class="label">{{item.label}}</div>
+                                <span class="range-badge">{{item.default}} / {{item.max}}</span>
+                            </div>
+                            <div class="type-range" :data-cam="list.cam">
+                                <a class="arrow arrow-left" href="#" :id="list.key + '-left-tatto'" aria-label="Kurangi">&nbsp;</a>
+                                <input :class="item.id" :max="item.max" :min="item.min" :value="item.default" type="range">
+                                <a class="arrow arrow-right" href="#" :id="list.key + '-right-tatto'" aria-label="Tambah">&nbsp;</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="divisor" data-cat="chest" v-for="list in [
+                        {items: TattoPeitoF, key: 'peitocimaf', cam: 7}
+                    ]">
+                        <div class="input" v-for="item in list.items">
+                            <div class="label-row">
+                                <div class="label">{{item.label}}</div>
+                                <span class="range-badge">{{item.default}} / {{item.max}}</span>
+                            </div>
+                            <div class="type-range" :data-cam="list.cam">
+                                <a class="arrow arrow-left" href="#" :id="list.key + '-left-tatto'" aria-label="Kurangi">&nbsp;</a>
+                                <input :class="item.id" :max="item.max" :min="item.min" :value="item.default" type="range">
+                                <a class="arrow arrow-right" href="#" :id="list.key + '-right-tatto'" aria-label="Tambah">&nbsp;</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="MaleGender">
+                <div class="bloque show" id="style">
+                    <div class="divisor" data-cat="legs" v-for="list in [
+                        {items: TattoPernaEsquerdaM, key: 'pernaem', cam: 5},
+                        {items: TattoPernaDireitaM, key: 'pernadm', cam: 6}
+                    ]">
+                        <div class="input" v-for="item in list.items">
+                            <div class="label-row">
+                                <div class="label">{{item.label}}</div>
+                                <span class="range-badge">{{item.default}} / {{item.max}}</span>
+                            </div>
+                            <div class="type-range" :data-cam="list.cam">
+                                <a class="arrow arrow-left" href="#" :id="list.key + '-left-tatto'" aria-label="Kurangi">&nbsp;</a>
+                                <input :class="item.id" :max="item.max" :min="item.min" :value="item.default" type="range">
+                                <a class="arrow arrow-right" href="#" :id="list.key + '-right-tatto'" aria-label="Tambah">&nbsp;</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="divisor" data-cat="arms" v-for="list in [
+                        {items: TattoBracoEsquerdoM, key: 'bracoem', cam: 2},
+                        {items: TattoBracoDireitoM, key: 'bracodm', cam: 3}
+                    ]">
+                        <div class="input" v-for="item in list.items">
+                            <div class="label-row">
+                                <div class="label">{{item.label}}</div>
+                                <span class="range-badge">{{item.default}} / {{item.max}}</span>
+                            </div>
+                            <div class="type-range" :data-cam="list.cam">
+                                <a class="arrow arrow-left" href="#" :id="list.key + '-left-tatto'" aria-label="Kurangi">&nbsp;</a>
+                                <input :class="item.id" :max="item.max" :min="item.min" :value="item.default" type="range">
+                                <a class="arrow arrow-right" href="#" :id="list.key + '-right-tatto'" aria-label="Tambah">&nbsp;</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="divisor" data-cat="back" v-for="list in [
+                        {items: TattoCostasM, key: 'costasm', cam: 8}
+                    ]">
+                        <div class="input" v-for="item in list.items">
+                            <div class="label-row">
+                                <div class="label">{{item.label}}</div>
+                                <span class="range-badge">{{item.default}} / {{item.max}}</span>
+                            </div>
+                            <div class="type-range" :data-cam="list.cam">
+                                <a class="arrow arrow-left" href="#" :id="list.key + '-left-tatto'" aria-label="Kurangi">&nbsp;</a>
+                                <input :class="item.id" :max="item.max" :min="item.min" :value="item.default" type="range">
+                                <a class="arrow arrow-right" href="#" :id="list.key + '-right-tatto'" aria-label="Tambah">&nbsp;</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="divisor" data-cat="chest" v-for="list in [
+                        {items: TattoPeitoM, key: 'peitom', cam: 7}
+                    ]">
+                        <div class="input" v-for="item in list.items">
+                            <div class="label-row">
+                                <div class="label">{{item.label}}</div>
+                                <span class="range-badge">{{item.default}} / {{item.max}}</span>
+                            </div>
+                            <div class="type-range" :data-cam="list.cam">
+                                <a class="arrow arrow-left" href="#" :id="list.key + '-left-tatto'" aria-label="Kurangi">&nbsp;</a>
+                                <input :class="item.id" :max="item.max" :min="item.min" :value="item.default" type="range">
+                                <a class="arrow arrow-right" href="#" :id="list.key + '-right-tatto'" aria-label="Tambah">&nbsp;</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="shop-actions">
+        <button type="button" class="submit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>Beli &amp; Simpan</span>
+        </button>
+        <button type="button" class="submit cancel-btn" onclick="cancelTattoo(event)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+            <span>Batal</span>
+        </button>
+    </div>
+
+    <div class="rotation">
+        <button type="button" class="button rotate-btn" data-rotate="-45" title="Putar Kiri (-45°)" aria-label="Putar karakter ke kiri">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+                <path d="M3 3v5h5"></path>
+            </svg>
+        </button>
+        <button type="button" class="cam-cycle-btn" id="ccCamCycleBtn" title="Ganti Fokus Kamera" aria-label="Ganti posisi kamera">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                <circle cx="12" cy="13" r="4"></circle>
+            </svg>
+            <span id="ccCamCycleLabel">Badan</span>
+        </button>
+        <button type="button" class="button rotate-btn" data-rotate="45" title="Putar Kanan (+45°)" aria-label="Putar karakter ke kanan">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12a9 9 0 1 1-3-6.7L21 8"></path>
+                <path d="M21 3v5h-5"></path>
+            </svg>
+        </button>
+    </div>
+
+    <div class="confirmation popup">
+        <div class="popup-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                <path d="M2 2l7.586 7.586"></path>
+            </svg>
+        </div>
+        <p id="ccConfirmText">Apakah Anda yakin ingin mengonfirmasi pembelian tato ini seharga $0?</p>
+        <div class="buttons">
+            <div class="button yes" onclick="confirmBuy()" role="button" tabindex="0">Ya</div>
+            <div class="button no" onclick="denyBuy()" role="button" tabindex="0">Tidak</div>
+        </div>
+    </div>
+
+    <script>
+        var TATTOO_CAM_MAP = { all: 0, arms: 1, legs: 4, chest: 7, back: 8 };
+        function confirmBuy() {
+            mta.triggerEvent("HG->onPlayerOpenTatto");
+            mta.triggerEvent("HG->confirmBuyClothes");
+        }
+        function denyBuy() {
+            mta.triggerEvent("HG->onPlayerOpenTatto", "no");
+        }
+        function cancelTattoo(ev) {
+            if (ev) ev.stopPropagation();
+            if (window.jQuery) window.jQuery('.popup').stop(true, true).hide();
+            if (window.KuylandBridge) window.KuylandBridge.emit("customchar:cancel");
+        }
+        function filterTattoCat(cat, btn) {
+            document.querySelectorAll('.styleCreatorHead .cat-tab').forEach(function(b) {
+                b.classList.remove('active');
+            });
+            if (btn) btn.classList.add('active');
+            document.querySelectorAll('#apptattos .divisor[data-cat]').forEach(function(el) {
+                if (cat === 'all' || el.getAttribute('data-cat') === cat) {
+                    el.classList.remove('cat-hidden');
+                } else {
+                    el.classList.add('cat-hidden');
+                }
+            });
+            if (typeof window.CustomCharSetCamera === 'function' && TATTOO_CAM_MAP[cat] !== undefined) {
+                window.CustomCharSetCamera(TATTOO_CAM_MAP[cat]);
+            }
+        }
+    </script>
+    <script src="js/vue.min.js"></script>
+    <script src="js/vuetattos.js"></script>
+</body>
+</html>
