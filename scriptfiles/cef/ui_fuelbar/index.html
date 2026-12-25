@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<style id="ui-auto-size">:root{--vw:19.2px;--vh:10.8px;--ui-s:1;--ui-aw:1902px;--ui-ah:736px}html,body{margin:0!important;background:transparent!important}html{width:100%!important;height:100%!important;overflow:hidden!important}body{position:fixed!important;left:0!important;top:0!important;width:var(--ui-aw)!important;height:var(--ui-ah)!important;transform:scale(var(--ui-s))!important;transform-origin:0 0!important;overflow:hidden!important}</style>
+<script id="ui-auto-size-script">(function(){
+var RW=1902,RH=736,S=1,AW=RW,AH=RH;
+function vp(){return {w:document.documentElement.clientWidth||screen.width||RW,h:document.documentElement.clientHeight||screen.height||RH};}
+function apply(){
+ var v=vp();S=(Math.min(v.w/RW,v.h/RH)||1)*1.2;AW=v.w/S;AH=v.h/S;
+ var st=document.documentElement.style;
+ st.setProperty('--ui-s',String(S));st.setProperty('--ui-aw',AW+'px');st.setProperty('--ui-ah',AH+'px');
+ st.setProperty('--vw',(AW/100)+'px');st.setProperty('--vh',(AH/100)+'px');
+}
+apply();
+window.addEventListener('resize',apply);
+try{Object.defineProperty(window,'innerWidth',{get:function(){return AW;},configurable:true});}catch(e){}
+try{Object.defineProperty(window,'innerHeight',{get:function(){return AH;},configurable:true});}catch(e){}
+function wrap(P,name){
+ var d=P&&Object.getOwnPropertyDescriptor(P,name);
+ if(!d||!d.get)return;
+ Object.defineProperty(P,name,{configurable:true,enumerable:d.enumerable,get:function(){return d.get.call(this)/S;}});
+}
+['MouseEvent','Touch'].forEach(function(n){
+ var P=window[n]&&window[n].prototype;
+ wrap(P,'clientX');wrap(P,'pageX');wrap(P,'clientY');wrap(P,'pageY');
+});
+var origRect=Element.prototype.getBoundingClientRect;
+Element.prototype.getBoundingClientRect=function(){
+ var r=origRect.call(this);
+ var l=r.left/S,t=r.top/S,w=r.width/S,h=r.height/S;
+ return {x:l,y:t,left:l,top:t,width:w,height:h,right:l+w,bottom:t+h};
+};
+})();</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuel Bar</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:transparent;color:#fff;user-select:none;-webkit-user-select:none;
+  font-family:"Segoe UI",Roboto,Arial,sans-serif}
+#wrap{position:fixed;left:50%;bottom:calc(11*var(--vh));transform:translateX(-50%);display:none;flex-direction:column;align-items:center;gap:6px}
+#wrap.show{display:flex}
+#panel{width:176px;background:rgba(18,22,28,.78);border:1px solid rgba(255,255,255,.22);border-radius:3px}
+.row{display:flex;align-items:center;gap:10px;padding:7px 10px}
+.row+.row{border-top:1px solid rgba(255,255,255,.14)}
+.ico{width:22px;height:22px;flex:0 0 22px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.txt{flex:1;min-width:0;text-align:right}
+.lbl{font-size:9px;letter-spacing:1.3px;text-transform:uppercase;color:#c3cad5}
+.val{font-size:16px;font-weight:600;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+#hint{font-size:12px;color:#fff;text-shadow:0 1px 2px #000,0 0 4px #000;white-space:nowrap}
+#hint b{font-weight:700;color:#de4a4a}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="panel">
+    <div class="row">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18"/><circle cx="7.5" cy="16" r="1.5"/><circle cx="16.5" cy="16" r="1.5"/>
+      </svg>
+      <div class="txt">
+        <div class="lbl">Tangki</div>
+        <div class="val" id="tank">0%</div>
+      </div>
+    </div>
+    <div class="row">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="4" y="5" width="9" height="15" rx="1"/><path d="M4 9h9"/><path d="M13 9h2l3 3v5a1 1 0 0 0 2 0V8l-2-2"/>
+      </svg>
+      <div class="txt">
+        <div class="lbl">Mengisi</div>
+        <div class="val" id="added">0.0 / 0.0 L</div>
+      </div>
+    </div>
+  </div>
+  <div id="hint">Tekan <b>Y</b> untuk Berhenti</div>
+</div>
+<script>
+var paid = 0;
+function emit() { try { if (window.cef && typeof window.cef.emit === "function") window.cef.emit.apply(window.cef, arguments); } catch (e) {} }
+function on(name, cb) { try { if (window.cef && typeof window.cef.on === "function") window.cef.on(name, cb); } catch (e) {} }
+function show(v) { document.getElementById("wrap").classList.toggle("show", !!v); }
+function setTank(p) {
+  var f = Math.max(0, Math.min(100, Math.round(p)));
+  document.getElementById("tank").textContent = f + "%";
+}
+function setAdded(a) {
+  document.getElementById("added").textContent = a.toFixed(1) + " / " + paid.toFixed(1) + " L";
+}
+on("fuelbar:show", function (startPct, paidTenths) {
+  paid = paidTenths / 10;
+  setTank(startPct);
+  setAdded(0);
+  show(true);
+});
+on("fuelbar:update", function (pct, addedTenths) {
+  setTank(pct);
+  setAdded(addedTenths / 10);
+});
+on("fuelbar:hide", function () { show(false); });
+(function announce(tries) {
+  emit("bar:ready");
+  if (tries > 0) setTimeout(function () { announce(tries - 1); }, 250);
+})(20);
+</script>
+</body>
+</html>

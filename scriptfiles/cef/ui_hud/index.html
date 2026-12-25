@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="id">
+<head>
+<style id="ui-auto-size">:root{--vw:19.2px;--vh:10.8px;--ui-s:1;--ui-aw:1902px;--ui-ah:736px}html,body{margin:0!important;background:transparent!important}html{width:100%!important;height:100%!important;overflow:hidden!important}body{position:fixed!important;left:0!important;top:0!important;width:var(--ui-aw)!important;height:var(--ui-ah)!important;transform:scale(var(--ui-s))!important;transform-origin:0 0!important;overflow:hidden!important}</style>
+<script id="ui-auto-size-script">(function(){
+var RW=1902,RH=736,S=1,AW=RW,AH=RH;
+function vp(){return {w:document.documentElement.clientWidth||screen.width||RW,h:document.documentElement.clientHeight||screen.height||RH};}
+function apply(){
+ var v=vp();S=(Math.min(v.w/RW,v.h/RH)||1)*1.2;AW=v.w/S;AH=v.h/S;
+ var st=document.documentElement.style;
+ st.setProperty('--ui-s',String(S));st.setProperty('--ui-aw',AW+'px');st.setProperty('--ui-ah',AH+'px');
+ st.setProperty('--vw',(AW/100)+'px');st.setProperty('--vh',(AH/100)+'px');
+}
+apply();
+window.addEventListener('resize',apply);
+try{Object.defineProperty(window,'innerWidth',{get:function(){return AW;},configurable:true});}catch(e){}
+try{Object.defineProperty(window,'innerHeight',{get:function(){return AH;},configurable:true});}catch(e){}
+function wrap(P,name){
+ var d=P&&Object.getOwnPropertyDescriptor(P,name);
+ if(!d||!d.get)return;
+ Object.defineProperty(P,name,{configurable:true,enumerable:d.enumerable,get:function(){return d.get.call(this)/S;}});
+}
+['MouseEvent','Touch'].forEach(function(n){
+ var P=window[n]&&window[n].prototype;
+ wrap(P,'clientX');wrap(P,'pageX');wrap(P,'clientY');wrap(P,'pageY');
+});
+var origRect=Element.prototype.getBoundingClientRect;
+Element.prototype.getBoundingClientRect=function(){
+ var r=origRect.call(this);
+ var l=r.left/S,t=r.top/S,w=r.width/S,h=r.height/S;
+ return {x:l,y:t,left:l,top:t,width:w,height:h,right:l+w,bottom:t+h};
+};
+})();</script>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <meta name="color-scheme" content="dark">
+    <title>HUD</title>
+    <link rel="stylesheet" href="css/hud.css">
+    <link rel="stylesheet" href="css/type3.css">
+    <link rel="stylesheet" href="css/stats2.css">
+    <link rel="stylesheet" href="css/type456.css">
+</head>
+<body>
+    <main class="app" id="app" aria-hidden="true">
+
+        <div class="logo-pos" id="logoPos">
+            <div class="logo" id="logo">
+                <img class="logo-img" src="icons/logo.png" alt="" draggable="false">
+                <span class="logo-shine" aria-hidden="true"></span>
+                <span class="logo-spark s1" aria-hidden="true"></span>
+                <span class="logo-spark s2" aria-hidden="true"></span>
+                <span class="logo-spark s3" aria-hidden="true"></span>
+            </div>
+        </div>
+
+        <div class="stats-pos" id="statsPos">
+            <section class="stats" id="stats">
+                <div class="row">
+                    <span class="txt"><i>ID</i><b id="vId">-</b></span>
+                    <span class="ico-box"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16c.5-1.6 1.8-2.4 3.2-2.4s2.7.8 3.2 2.4M14.5 10.5h4M14.5 13.5h3"/></svg></span>
+                </div>
+                <div class="row">
+                    <span class="txt"><i>PLAYERS</i><b id="vPlayers">-</b></span>
+                    <span class="ico-box"><svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M16.5 14.2c2.2.2 3.6 1.7 4 4.3"/></svg></span>
+                </div>
+                <div class="row">
+                    <span class="txt"><i>NAMA</i><b id="vName">-</b></span>
+                    <span class="ico-box"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21c.7-4.3 3.7-6.5 7.5-6.5s6.8 2.2 7.5 6.5"/></svg></span>
+                </div>
+                <div class="row">
+                    <span class="txt"><i>FAKSI</i><b id="vFac">-</b></span>
+                    <span class="ico-box"><svg viewBox="0 0 24 24"><path d="M12 2.5 4.5 5.5v5.7c0 4.7 3.1 8.2 7.5 10.3 4.4-2.1 7.5-5.6 7.5-10.3V5.5z"/><path d="m8.8 12 2.4 2.4 4-4.4"/></svg></span>
+                </div>
+                <div class="row">
+                    <span class="txt"><i>PEKERJAAN</i><b id="vJob">-</b></span>
+                    <span class="ico-box"><svg viewBox="0 0 24 24"><rect x="3" y="7.5" width="18" height="12.5" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3 13.5h18"/></svg></span>
+                </div>
+                <div class="row">
+                    <span class="txt"><i>BANK</i><b id="vBank" class="money red">-</b></span>
+                    <span class="ico-box"><svg viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5M5 10.5v7M9.5 10.5v7M14.5 10.5v7M19 10.5v7M3 20.5h18"/></svg></span>
+                </div>
+                <div class="row">
+                    <span class="txt"><i>CASH</i><b id="vCash" class="money">-</b></span>
+                    <span class="ico-box"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.8"/><path d="M6 9.5v.01M18 14.5v.01"/></svg></span>
+                </div>
+            </section>
+
+        <section class="stats2" id="stats2" aria-hidden="true">
+            <div class="srow"><div class="bx bx-ping"><span class="bx-ico"><svg viewBox="0 0 24 24"><path d="M4.5 19.5v-3M9.5 19.5v-6M14.5 19.5v-9.5M19.5 19.5V5"/></svg></span><div class="bx-t"><i>PING</i><b id="v2Ping">-</b></div></div><div class="bx bx-players"><span class="bx-ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M16.5 14.2c2.2.2 3.6 1.7 4 4.3"/></svg></span><div class="bx-t"><i>PLAYERS</i><b id="v2Players">-</b></div></div></div>
+            <div class="srow"><div class="bx bx-id"><span class="bx-ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16c.5-1.6 1.8-2.4 3.2-2.4s2.7.8 3.2 2.4M14.5 10.5h4M14.5 13.5h3"/></svg></span><div class="bx-t"><i>ID</i><b id="v2Id">-</b></div></div><div class="bx bx-name"><span class="bx-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21c.7-4.3 3.7-6.5 7.5-6.5s6.8 2.2 7.5 6.5"/></svg></span><div class="bx-t"><i>NAMA</i><b id="v2Name">-</b></div></div></div>
+            <div class="srow"><div class="bx bx-bank"><span class="bx-ico"><svg viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5M5 10.5v7M9.5 10.5v7M14.5 10.5v7M19 10.5v7M3 20.5h18"/></svg></span><div class="bx-t"><i>BANK</i><b id="v2Bank" class="money">-</b></div></div><div class="bx bx-cash"><span class="bx-ico"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.8"/><path d="M6 9.5v.01M18 14.5v.01"/></svg></span><div class="bx-t"><i>CASH</i><b id="v2Cash" class="money">-</b></div></div></div>
+            <div class="srow"><div class="bx bx-job"><span class="bx-ico"><svg viewBox="0 0 24 24"><rect x="3" y="7.5" width="18" height="12.5" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3 13.5h18"/></svg></span><div class="bx-t"><i>PEKERJAAN</i><b id="v2Job">-</b></div></div><div class="bx bx-fac"><span class="bx-ico"><svg viewBox="0 0 24 24"><path d="M12 2.5 4.5 5.5v5.7c0 4.7 3.1 8.2 7.5 10.3 4.4-2.1 7.5-5.6 7.5-10.3V5.5z"/><path d="m8.8 12 2.4 2.4 4-4.4"/></svg></span><div class="bx-t"><i>FAKSI</i><b id="v2Fac">-</b></div></div></div>
+        </section>
+        </div>
+
+        <div class="minimap-pos" id="minimapPos">
+            <div class="minimap" id="minimap">
+                <div class="mm-env" id="mmEnv" aria-hidden="true">
+                    <div class="env-c">
+                        <span id="envSunIco" style="display:contents"></span>
+                        <div><b id="envTime">--:--</b><small id="envWeather">-</small></div>
+                    </div>
+                    <div class="env-c">
+                        <span id="envWindIco" style="display:contents"></span>
+                        <div><b id="envWind">-</b><small id="envSpeed">0<sup>KMH</sup></small></div>
+                    </div>
+                    <div class="env-c">
+                        <span id="envAltIco" style="display:contents"></span>
+                        <div><b id="envAlt">0<sup>M</sup></b><small>Above</small></div>
+                    </div>
+                </div>
+                <div class="mm-view" id="mmView">
+                    <div class="mm-plane" id="mmPlane">
+                        <div class="mm-world" id="mmWorld">
+                            <img class="mm-map" id="mmMap" src="map/gta_map_color.jpg" alt="" draggable="false">
+                        </div>
+                    </div>
+                    <div class="mm-icons" id="mmIcons"></div>
+                    <svg class="mm-route-layer" id="mmRouteLayer" aria-hidden="true" preserveAspectRatio="none">
+                        <path class="mm-route-glow" id="mmRouteGlow" d=""/>
+                        <path class="mm-route-path" id="mmRoutePath" d=""/>
+                    </svg>
+                    <div class="mm-target" id="mmTarget" aria-hidden="true">
+                        <svg class="mm-t-pin" viewBox="0 0 24 32"><path d="M12 1C6.1 1 1.3 5.8 1.3 11.7c0 7.9 8.9 17.9 10.7 19.6.2.2.5.2.7 0 1.8-1.7 10.7-11.7 10.7-19.6C23.4 5.8 17.9 1 12 1z"/><circle cx="12" cy="11.6" r="3.6"/></svg>
+                        <div class="mm-t-edge"><svg viewBox="0 0 24 24"><path d="M5 12h12M12 6.5l5.5 5.5-5.5 5.5"/></svg></div>
+                    </div>
+                    <div class="mm-vignette" aria-hidden="true"></div>
+                    <div class="mm-player" id="mmPlayer" aria-hidden="true">
+                        <svg class="mm-player-fallback" viewBox="0 0 24 24"><path d="M12 3.2 19.2 19.6 12 15.6 4.8 19.6z"/></svg>
+                        <img id="mmPlayerImg" src="https://assets.open.mp/assets/images/mapIcons/icon2.gif" alt="" draggable="false">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="hbe-pos" id="hbePos">
+            <div class="hbe" id="hbe"></div>
+            <div class="hbe3" id="hbe3" aria-hidden="true">
+                <div class="h3-seg"><b></b><b></b><b></b><b></b></div>
+                <div class="h3-hp"><i id="h3Hp"></i></div>
+                <div class="h3-row">
+                    <span class="h3-ic h3-mic" data-k="mic"><span class="ico"></span><span class="h3-lvl"><i></i><i></i><i></i></span></span>
+                    <span class="h3-grow"></span>
+                    <span class="h3-ic" data-k="stress"><span class="ico"></span><em><i id="h3v_stress"></i></em></span>
+                    <span class="h3-ic" data-k="thirst"><span class="ico"></span><em><i id="h3v_thirst"></i></em></span>
+                    <span class="h3-ic" data-k="hunger"><span class="ico"></span><em><i id="h3v_hunger"></i></em></span>
+                </div>
+            </div>
+            <div class="hbe456" id="hbe456" aria-hidden="true"></div>
+        </div>
+
+    </main>
+
+    <div id="fx" aria-hidden="true">
+        <div id="fxBlind" class="fx-blind"></div>
+        <div id="fxKill" class="fx-kill"></div>
+        <div id="fxGarb" class="fx-garb"><div class="fx-garb-t"></div><div class="fx-garb-b"></div></div>
+        <div id="fxEvent" class="fx-event"><span id="fxEventTxt">GREEN LIGHT</span></div>
+        <div id="fxAmmo" class="fx-ammo"></div>
+        <div id="ftFooter" class="ft-footer"></div>
+        <div id="ftBoard" class="ft-board"></div>
+        <div id="ftZone" class="ft-zone"></div>
+    </div>
+    <script src="js/type3.js"></script>
+    <script src="js/type456.js"></script>
+    <script src="js/hud.js"></script>
+</body>
+</html>

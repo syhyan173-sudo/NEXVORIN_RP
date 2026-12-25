@@ -1,0 +1,92 @@
+:root{
+  --g-1:#d42f2f;
+  --g-2:#a31717;
+  --g-3:#6b0b0b;
+  --g-soft:rgba(212, 47, 47,.22);
+  --black:#0d0f12;
+  --black-2:#16191e;
+  --text:#ffffff;
+  --mute:#9aa3a0;
+  --slate-1:#55656c;
+  --slate-2:#33414a;
+}
+html,body{margin:0;padding:0;background:transparent;overflow:hidden;pointer-events:none;-webkit-tap-highlight-color:transparent}
+body{font-family:"Segoe UI",Roboto,Arial,sans-serif;color:var(--text);-webkit-font-smoothing:antialiased}
+
+.nb{
+  position:fixed;
+  --right-free:30px;
+  --right-speedo:262px;
+  --right:var(--right-free);
+  --nb-s:1;
+  right:var(--right);
+  left:auto;
+  top:auto;
+  bottom:0;
+  width:360px;
+  opacity:0;
+  transform-origin:100% 100%;
+  transform:translateY(12px) scale(var(--nb-s));
+  transition:opacity .3s ease,transform .3s ease,right .3s ease;
+  pointer-events:none;
+}
+.nb.is-on{opacity:1;transform:scale(var(--nb-s))}
+.nb.speedo-on{--right:var(--right-speedo)}
+
+.row{display:flex;gap:4px;margin-bottom:2px}
+
+.chip{
+  display:flex;
+  align-items:center;
+  gap:4px;
+  height:22px;
+  padding:0 7px;
+  border-radius:5px;
+  background:linear-gradient(135deg,var(--g-1) 0%,var(--g-2) 55%,var(--g-3) 100%);
+  box-shadow:0 8px 20px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.25);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.01em;
+  white-space:nowrap;
+}
+.chip.title{flex:0 0 auto}
+.chip.timer{flex:1 1 auto;min-width:0}
+
+.ico{width:11px;height:11px;flex:0 0 11px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.tval{font-variant-numeric:tabular-nums;color:#fff;font-size:9px}
+
+.bar{height:3px;margin:0;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden}
+.bar i{
+  display:block;
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,var(--g-1),#ff7d7d);
+  transition:width .9s linear;
+}
+
+.notice{
+  padding:9px 12px 10px 14px;
+  background:var(--black);
+  border:1px solid rgba(212, 47, 47,.25);
+  border-left:3px solid var(--g-1);
+  border-radius:5px;
+  box-shadow:0 14px 30px rgba(0,0,0,.55);
+}
+
+.ntitle{
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--g-1);
+  margin-bottom:3px;
+}
+
+.ntext{
+  margin:0;
+  font-size:11px;
+  font-weight:400;
+  line-height:1.45;
+  color:#ece9e9;
+}

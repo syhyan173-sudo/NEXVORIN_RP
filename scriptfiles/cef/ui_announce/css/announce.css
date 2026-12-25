@@ -1,0 +1,209 @@
+
+:root {
+    --accent: #f03f3f;
+    --accent-glow: rgba(240, 63, 63, 0.55);
+    --accent-dim: rgba(240, 63, 63, 0.22);
+    --panel: rgba(10, 12, 13, 0.94);
+    --ink: #ffffff;
+    --muted: #c9c3b0;
+    --show-ms: 7500ms;
+    color-scheme: dark;
+}
+
+html,
+body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: transparent;
+    pointer-events: none;
+    user-select: none;
+    font-family: "Segoe UI", "Rajdhani", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+
+.ann {
+    position: fixed;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.ann.is-on {
+    opacity: 1;
+}
+
+
+.card {
+    box-sizing: border-box;
+    position: fixed;
+    left: 50%;
+    top: 96px;
+    width: 640px;
+    padding: 18px 26px 16px 30px;
+    background: var(--panel);
+    clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+    transform: translate(-50%, -18px);
+    transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+.ann.is-on .card {
+    transform: translate(-50%, 0);
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 6px;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent-glow);
+}
+
+
+.tag {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.badge {
+    padding: 3px 9px 2px;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #0a0c0d;
+    background: var(--accent);
+    clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+}
+
+.rule {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--accent-dim), transparent 85%);
+}
+
+
+.judul {
+    margin: 10px 0 4px;
+    font-size: 24px;
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink);
+    word-break: break-word;
+}
+
+.desc {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--muted);
+    word-break: break-word;
+}
+
+
+.timer {
+    position: relative;
+    margin-top: 14px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+}
+
+.timer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(90deg, transparent 0 9px, rgba(10, 12, 13, 0.9) 9px 11px);
+}
+
+.fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent-glow);
+    transform-origin: left center;
+    animation: ann-drain var(--show-ms) linear forwards;
+}
+
+@keyframes ann-drain {
+    from { transform: scaleX(1); }
+    to   { transform: scaleX(0); }
+}
+
+.ann.no-title .judul {
+    display: none;
+}
+
+.ann.no-title .desc {
+    margin-top: 10px;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--ink);
+}
+
+
+.head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ico {
+    flex: 0 0 auto;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    background: var(--accent-dim);
+    border: 1px solid var(--accent);
+    clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
+
+.mega {
+    width: 19px;
+    height: 19px;
+    fill: var(--accent);
+    filter: drop-shadow(0 0 5px var(--accent-glow));
+}
+
+.labels {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.src {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.ann.no-title .desc {
+    margin-top: 14px;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card,
+    .ann {
+        transition: none;
+    }
+}

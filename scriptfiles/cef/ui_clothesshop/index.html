@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="id">
+<head>
+<style id="ui-auto-size">:root{--vw:19.2px;--vh:10.8px;--ui-s:1;--ui-aw:1902px;--ui-ah:736px}html,body{margin:0!important;background:transparent!important}html{width:100%!important;height:100%!important;overflow:hidden!important}body{position:fixed!important;left:0!important;top:0!important;width:var(--ui-aw)!important;height:var(--ui-ah)!important;transform:scale(var(--ui-s))!important;transform-origin:0 0!important;overflow:hidden!important}</style>
+<script id="ui-auto-size-script">(function(){
+var RW=1902,RH=736,S=1,AW=RW,AH=RH;
+function vp(){return {w:document.documentElement.clientWidth||screen.width||RW,h:document.documentElement.clientHeight||screen.height||RH};}
+function apply(){
+ var v=vp();S=(Math.min(v.w/RW,v.h/RH)||1)*1.2;AW=v.w/S;AH=v.h/S;
+ var st=document.documentElement.style;
+ st.setProperty('--ui-s',String(S));st.setProperty('--ui-aw',AW+'px');st.setProperty('--ui-ah',AH+'px');
+ st.setProperty('--vw',(AW/100)+'px');st.setProperty('--vh',(AH/100)+'px');
+}
+apply();
+window.addEventListener('resize',apply);
+try{Object.defineProperty(window,'innerWidth',{get:function(){return AW;},configurable:true});}catch(e){}
+try{Object.defineProperty(window,'innerHeight',{get:function(){return AH;},configurable:true});}catch(e){}
+function wrap(P,name){
+ var d=P&&Object.getOwnPropertyDescriptor(P,name);
+ if(!d||!d.get)return;
+ Object.defineProperty(P,name,{configurable:true,enumerable:d.enumerable,get:function(){return d.get.call(this)/S;}});
+}
+['MouseEvent','Touch'].forEach(function(n){
+ var P=window[n]&&window[n].prototype;
+ wrap(P,'clientX');wrap(P,'pageX');wrap(P,'clientY');wrap(P,'pageY');
+});
+var origRect=Element.prototype.getBoundingClientRect;
+Element.prototype.getBoundingClientRect=function(){
+ var r=origRect.call(this);
+ var l=r.left/S,t=r.top/S,w=r.width/S,h=r.height/S;
+ return {x:l,y:t,left:l,top:t,width:w,height:h,right:l+w,bottom:t+h};
+};
+})();</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="color-scheme" content="dark">
+<title>Menu Pakaian - Nexvorin</title>
+<link rel="stylesheet" href="css/clothesshop.css">
+</head>
+<body>
+<div id="ui" hidden>
+  <div class="shade"></div>
+  <nav class="menu" id="menu" aria-label="Kategori"></nav>
+  <button class="close" id="closeBtn" type="button" aria-label="Tutup menu">
+    <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    <span>Tutup</span>
+  </button>
+
+  <div class="info">
+    <div class="cap" id="cap"></div>
+    <div class="name" id="name"></div>
+    <div class="count"><b id="slotNo">00</b> / <span id="slotTotal">00</span><span class="pageno" id="pageNo">Hal. 1/1</span></div>
+    <div class="meta">
+      <span>Harga <b id="priceLabel">$0</b></span>
+      <span>Sisa tunai <b id="cashLabel">$0</b></span>
+    </div>
+    <div class="seg" id="seg"></div>
+  </div>
+
+  <div class="bar">
+    <button class="btn" id="prev" type="button"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Prev</button>
+    <button class="btn confirm" id="confirm" type="button"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg><span id="confirmLabel">Beli &amp; Pakai</span></button>
+    <button class="btn" id="next" type="button">Next<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+
+  <div class="hints">
+    <span><kbd>&larr;</kbd><kbd>&rarr;</kbd>Ganti item</span>
+    <span><kbd>&uarr;</kbd><kbd>&darr;</kbd>Kategori</span>
+    <span><kbd>Enter</kbd>Beli</span>
+    <span><kbd>Esc</kbd>Tutup</span>
+  </div>
+  <div class="toast" id="toast"></div>
+</div>
+
+<script src="js/clothesshop.js"></script>
+</body>
+</html>

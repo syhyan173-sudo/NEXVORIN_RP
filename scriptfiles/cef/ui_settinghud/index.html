@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="id">
+<head>
+<style id="ui-auto-size">:root{--vw:19.2px;--vh:10.8px;--ui-s:1;--ui-aw:1902px;--ui-ah:736px}html,body{margin:0!important;background:transparent!important}html{width:100%!important;height:100%!important;overflow:hidden!important}body{position:fixed!important;left:0!important;top:0!important;width:var(--ui-aw)!important;height:var(--ui-ah)!important;transform:scale(var(--ui-s))!important;transform-origin:0 0!important;overflow:hidden!important}</style>
+<script id="ui-auto-size-script">(function(){
+var RW=1902,RH=736,S=1,AW=RW,AH=RH;
+function vp(){return {w:document.documentElement.clientWidth||screen.width||RW,h:document.documentElement.clientHeight||screen.height||RH};}
+function apply(){
+ var v=vp();S=(Math.min(v.w/RW,v.h/RH)||1)*1.2;AW=v.w/S;AH=v.h/S;
+ var st=document.documentElement.style;
+ st.setProperty('--ui-s',String(S));st.setProperty('--ui-aw',AW+'px');st.setProperty('--ui-ah',AH+'px');
+ st.setProperty('--vw',(AW/100)+'px');st.setProperty('--vh',(AH/100)+'px');
+}
+apply();
+window.addEventListener('resize',apply);
+try{Object.defineProperty(window,'innerWidth',{get:function(){return AW;},configurable:true});}catch(e){}
+try{Object.defineProperty(window,'innerHeight',{get:function(){return AH;},configurable:true});}catch(e){}
+function wrap(P,name){
+ var d=P&&Object.getOwnPropertyDescriptor(P,name);
+ if(!d||!d.get)return;
+ Object.defineProperty(P,name,{configurable:true,enumerable:d.enumerable,get:function(){return d.get.call(this)/S;}});
+}
+['MouseEvent','Touch'].forEach(function(n){
+ var P=window[n]&&window[n].prototype;
+ wrap(P,'clientX');wrap(P,'pageX');wrap(P,'clientY');wrap(P,'pageY');
+});
+var origRect=Element.prototype.getBoundingClientRect;
+Element.prototype.getBoundingClientRect=function(){
+ var r=origRect.call(this);
+ var l=r.left/S,t=r.top/S,w=r.width/S,h=r.height/S;
+ return {x:l,y:t,left:l,top:t,width:w,height:h,right:l+w,bottom:t+h};
+};
+})();</script>
+
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>HUD Studio</title><link rel="stylesheet" href="css/settinghud.css">
+</head>
+<body>
+<div class="shade"></div>
+<section class="panel" id="panel">
+  <header><div class="brand"><span class="mark">A</span><div><small>NEXVORIN ROLEPLAY</small><h1>HUD <em>STUDIO</em></h1></div></div><button class="close" id="close">×</button></header>
+  <div class="intro"><span class="live"></span> PERSONAL HUD EDITOR <span class="hint">DRAG UNTUK PINDAH · TARIK SUDUT UNTUK RESIZE</span></div>
+  <main>
+    <aside class="sidebar"><div class="side-title">KOMPONEN HUD</div>
+      <button class="item active" data-id="0"><i class="ico map"></i><span><b>MINIMAP</b><small>Peta & waypoint</small></span><strong>01</strong></button>
+      <div class="sub" id="mapSub"><button class="subitem active" data-mapmode="1"><span>TYPE 1</span><small>Peta miring</small></button><button class="subitem" data-mapmode="2"><span>TYPE 2</span><small>Bulat</small></button><button class="subitem" data-mapmode="3"><span>TYPE 3</span><small>Lurus</small></button></div>
+      <button class="item" data-id="1"><i class="ico hbe"></i><span><b>STATUS / HBE</b><small>Health, armor, hunger</small></span><strong>02</strong></button>
+      <div class="sub" id="hbeSub"><button class="subitem active" data-mode="1"><span>TYPE 1</span><small>6 lingkaran</small></button><button class="subitem" data-mode="2"><span>TYPE 2</span><small>3 lingkaran</small></button><button class="subitem" data-mode="3"><span>TYPE 3</span><small>Bar lurus</small></button><button class="subitem" data-mode="4"><span>TYPE 4</span><small>Heksagon</small></button><button class="subitem" data-mode="5"><span>TYPE 5</span><small>Knob arc</small></button><button class="subitem" data-mode="6"><span>TYPE 6</span><small>Neon arc</small></button></div>
+      <button class="item" data-id="2"><i class="ico stats"></i><span><b>PLAYER STATS</b><small>ID, nama, uang</small></span><strong>03</strong></button>
+      <div class="sub" id="statsSub"><button class="subitem active" data-stmode="1"><span>TYPE 1</span><small>Baris</small></button><button class="subitem" data-stmode="2"><span>TYPE 2</span><small>Kotak FiveM</small></button></div>
+      <div class="sub" id="statsSub"><button class="subitem active" data-stmode="1"><span>TYPE 1</span><small>Baris</small></button><button class="subitem" data-stmode="2"><span>TYPE 2</span><small>Kotak FiveM</small></button></div>
+      <button class="item" data-id="3"><i class="ico compass"></i><span><b>COMPASS</b><small>Arah & lokasi</small></span><strong>04</strong></button>
+      <div class="sub" id="compassSub"><button class="subitem active" data-cmode="1"><span>TYPE 1</span><small>Strip</small></button><button class="subitem" data-cmode="2"><span>TYPE 2</span><small>Lingkaran</small></button></div>
+      <button class="item" id="speedoItem" data-id="4"><i class="ico speed"></i><span><b>SPEEDOMETER</b><small>HUD kendaraan</small></span><strong>05</strong></button>
+      <div class="sub" id="speedoSub"><button class="subitem active" data-smode="1"><span>TYPE 1</span><small>Gauge MPH</small></button><button class="subitem" data-smode="2"><span>TYPE 2</span><small>Gauge KMH</small></button><button class="subitem" data-smode="3"><span>TYPE 3</span><small>Bar lurus</small></button><button class="subitem" data-smode="4"><span>TYPE 4</span><small>Gauge L</small></button></div>
+      <div class="side-foot"><span class="dot"></span> PERUBAHAN DISIMPAN KE DATABASE</div>
+    </aside>
+    <div class="workspace"><div class="work-head"><div><b>CANVAS PREVIEW</b><small>Posisi dan ukuran HUD bisa diatur satu per satu</small></div><span class="resolution">16:9 · LIVE</span></div>
+      <div class="stage-wrap"><div class="stage" id="stage">
+        <div class="mock minimap" data-id="0"><span>MINIMAP</span></div>
+        <div class="mock hbe" data-id="1"><span>♥　◉　◆　◉　◌</span></div>
+        <div class="mock stats" data-id="2"><span>PLAYER STATS<br> ID　01<br> CASH　$25,000</span></div>
+        <div class="mock compass" data-id="3"><span>N　NW　N　NE　E</span></div>
+        <div class="mock speed" id="speedoMock" data-id="4"><span>KM/H<br><b>120</b></span></div>
+        <div class="stage-label">AREA KERJA · SIMULASI POSISI</div>
+      </div></div>
+      <div class="controls"><div class="selected"><span>SEDANG MENGATUR</span><b id="selectedName">MINIMAP</b></div>
+        <div class="sliders"><div class="size-control"><label>UKURAN <b id="scaleLabel">100%</b></label><input id="scale" type="range" min="10" max="1000" value="100"><div class="step"><button class="sbtn" data-target="scale" data-dir="-1">-</button><input class="stepin" id="scaleStep" type="number" min="1" max="100" value="1" title="langkah ukuran"><button class="sbtn" data-target="scale" data-dir="1">+</button></div></div>
+        <div class="size-control"><label>ROTASI <b id="rotLabel">0&deg;</b></label><input id="rot" type="range" min="-180" max="180" value="0"><div class="step"><button class="sbtn" data-target="rot" data-dir="-1">-</button><input class="stepin" id="rotStep" type="number" min="1" max="100" value="1" title="langkah rotasi"><button class="sbtn" data-target="rot" data-dir="1">+</button></div></div></div>
+        <button class="reset" id="reset">RESET</button>
+      </div>
+      <footer><span id="status">Pilih komponen lalu geser pada canvas</span><button class="save" id="save">SIMPAN PENGATURAN <b>↗</b></button></footer>
+    </div>
+  </main>
+</section>
+<script src="js/settinghud.js"></script>
+</body></html>

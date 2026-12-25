@@ -1,0 +1,188 @@
+
+:root {
+    --cs: 1;
+    --green: #f03f3f;
+    --green-glow: rgba(240, 63, 63, 0.55);
+    --ink: rgba(255, 255, 255, 0.92);
+    --band-w: 300px;
+    --band-h: 27px;
+    --gap: 30px;
+}
+
+html,
+body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: transparent;
+    pointer-events: none;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+
+.compass {
+    position: fixed;
+    top: 12px;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    gap: var(--gap, 22px);
+    white-space: nowrap;
+    opacity: 0;
+    -webkit-transform: translateX(-50%) scale(0.90);
+            transform: translateX(-50%) scale(0.90);
+    -webkit-transform-origin: 50% 0;
+            transform-origin: 50% 0;
+    -webkit-transition: opacity 0.35s ease;
+            transition: opacity 0.35s ease;
+}
+.compass.is-on { opacity: 1; }
+
+
+.zone,
+.city {
+    width: var(--zw, 168px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    padding-left: 0;
+    padding-right: 0;
+    color: var(--green);
+    text-shadow: 0 0 6px var(--green-glow), 0 1px 2px rgba(0, 0, 0, 0.75);
+}
+.zone { text-align: right; transform: translateX(36px); }
+.city { text-align: left; transform: translateX(-36px); }
+
+
+.band {
+    position: relative;
+    width: var(--band-w);
+    height: var(--band-h);
+    overflow: hidden;
+    border-radius: 4px;
+    background: linear-gradient(180deg, rgba(14, 20, 30, 0.55), rgba(6, 10, 16, 0.42));
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 24%, #000 76%, transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0%, #000 24%, #000 76%, transparent 100%);
+}
+
+.track {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    will-change: transform;
+}
+
+.tk {
+    position: absolute;
+    top: 0;
+    width: 1px;
+    height: 6px;
+    margin-left: -0.5px;
+    background: rgba(255, 255, 255, 0.5);
+}
+.tk.minor {
+    height: 4px;
+    background: rgba(255, 255, 255, 0.26);
+}
+
+.lt {
+    position: absolute;
+    top: 4px;
+    transform: translateX(-50%);
+    line-height: 1;
+    font-weight: 600;
+    color: var(--ink);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+.lt.major { font-size: 14.5px; }
+.lt.mid   { font-size: 13px; color: rgba(255, 255, 255, 0.82); }
+.lt.minor { font-size: 10px; font-weight: 500; color: rgba(255, 255, 255, 0.5); }
+
+.lt.is-cur {
+    color: var(--green);
+    font-size: 15px;
+    text-shadow: 0 0 8px var(--green-glow);
+}
+
+.marker {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 7px;
+    height: 3px;
+    margin-left: -3.5px;
+    border-radius: 0 0 3px 3px;
+    background: var(--green);
+    box-shadow: 0 0 8px var(--green-glow);
+}
+
+
+.compass.t2 { top: calc(5.6*var(--vh)); }
+.compass.t2 .band { display: none; }
+
+.compass.t2 .zone,
+.compass.t2 .city {
+    font-size: 12.3px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.88);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+    transform: none;
+}
+.compass.t2 { gap: 0; }
+.compass.t2 .zone { margin-right: 10px; }
+.compass.t2 .city { margin-left: 10px; }
+
+.badge {
+    display: none;
+    position: relative;
+    flex: 0 0 auto;
+    width: 42px;
+    height: 42px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.92);
+    background: rgba(28, 18, 10, 0.28);
+    box-shadow: 0 0 6px rgba(0, 0, 0, 0.25);
+}
+.compass.t2 .badge { display: flex; }
+
+.bd-ring {
+    position: absolute;
+    left: -9px;
+    top: -9px;
+    right: -9px;
+    bottom: -9px;
+    border-radius: 50%;
+    background: repeating-conic-gradient(rgba(255, 255, 255, 0.9) 0deg 2.5deg, transparent 2.5deg 22.5deg);
+    -webkit-mask: radial-gradient(circle closest-side, transparent 0, transparent 76%, #000 78%, #000 94%, transparent 96%);
+            mask: radial-gradient(circle closest-side, transparent 0, transparent 76%, #000 78%, #000 94%, transparent 96%);
+}
+
+.badge::before {
+    content: '';
+    position: absolute;
+    left: 3px;
+    top: 3px;
+    right: 3px;
+    bottom: 3px;
+    border-radius: 50%;
+    background: repeating-conic-gradient(rgba(255, 255, 255, 0.85) 0deg 3deg, transparent 3deg 90deg);
+    -webkit-mask: radial-gradient(circle closest-side, transparent 0, transparent 84%, #000 86%, #000 92%, transparent 94%);
+            mask: radial-gradient(circle closest-side, transparent 0, transparent 84%, #000 86%, #000 92%, transparent 94%);
+}
+
+.badge b {
+    position: relative;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1;
+    color: #ffffff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}

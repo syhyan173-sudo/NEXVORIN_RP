@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="id">
+<head>
+<style id="ui-auto-size">:root{--vw:19.2px;--vh:10.8px;--ui-s:1;--ui-aw:1902px;--ui-ah:736px}html,body{margin:0!important;background:transparent!important}html{width:100%!important;height:100%!important;overflow:hidden!important}body{position:fixed!important;left:0!important;top:0!important;width:var(--ui-aw)!important;height:var(--ui-ah)!important;transform:scale(var(--ui-s))!important;transform-origin:0 0!important;overflow:hidden!important}</style>
+<script id="ui-auto-size-script">(function(){
+var RW=1902,RH=736,S=1,AW=RW,AH=RH;
+function vp(){return {w:document.documentElement.clientWidth||screen.width||RW,h:document.documentElement.clientHeight||screen.height||RH};}
+function apply(){
+ var v=vp();S=(Math.min(v.w/RW,v.h/RH)||1)*1.2;AW=v.w/S;AH=v.h/S;
+ var st=document.documentElement.style;
+ st.setProperty('--ui-s',String(S));st.setProperty('--ui-aw',AW+'px');st.setProperty('--ui-ah',AH+'px');
+ st.setProperty('--vw',(AW/100)+'px');st.setProperty('--vh',(AH/100)+'px');
+}
+apply();
+window.addEventListener('resize',apply);
+try{Object.defineProperty(window,'innerWidth',{get:function(){return AW;},configurable:true});}catch(e){}
+try{Object.defineProperty(window,'innerHeight',{get:function(){return AH;},configurable:true});}catch(e){}
+function wrap(P,name){
+ var d=P&&Object.getOwnPropertyDescriptor(P,name);
+ if(!d||!d.get)return;
+ Object.defineProperty(P,name,{configurable:true,enumerable:d.enumerable,get:function(){return d.get.call(this)/S;}});
+}
+['MouseEvent','Touch'].forEach(function(n){
+ var P=window[n]&&window[n].prototype;
+ wrap(P,'clientX');wrap(P,'pageX');wrap(P,'clientY');wrap(P,'pageY');
+});
+var origRect=Element.prototype.getBoundingClientRect;
+Element.prototype.getBoundingClientRect=function(){
+ var r=origRect.call(this);
+ var l=r.left/S,t=r.top/S,w=r.width/S,h=r.height/S;
+ return {x:l,y:t,left:l,top:t,width:w,height:h,right:l+w,bottom:t+h};
+};
+})();</script>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <meta name="color-scheme" content="dark">
+    <title>ATM - Nexvorin Roleplay</title>
+    <link rel="stylesheet" href="css/atm.css">
+</head>
+<body>
+    <main class="overlay" id="overlay" aria-hidden="true">
+        <section class="atm-window" aria-label="ATM">
+            <header class="atm-header">
+                <div class="brand-icon" aria-hidden="true">
+                    <svg viewBox="0 0 48 48" role="presentation">
+                        <path d="M7 19 24 9l17 10v3H7z" fill="none" stroke="#e76e6e" stroke-width="2.6" stroke-linejoin="round"/>
+                        <path d="M11 24v12M19 24v12M29 24v12M37 24v12M7 39h34" fill="none" stroke="#e76e6e" stroke-width="2.6" stroke-linecap="round"/>
+                        <circle cx="24" cy="16" r="2.2" fill="#e76e6e"/>
+                    </svg>
+                </div>
+                <div class="brand-copy">
+                    <h1>NEXVORIN ROLEPLAY</h1>
+                    <p>Layanan Perbankan ATM</p>
+                </div>
+                <div class="header-spacer"></div>
+                <button class="icon-button" id="closeButton" type="button" aria-label="Tutup">×</button>
+            </header>
+
+            <div class="account-row">
+                <div>
+                    <span class="label">Pemilik Rekening</span>
+                    <strong id="holderName">-</strong>
+                </div>
+                <div class="account-id">
+                    <span class="label">Nomor Rekening</span>
+                    <strong id="accountNumber">-</strong>
+                </div>
+            </div>
+
+            <div class="balances">
+                <div class="balance-card">
+                    <span class="label">Uang Tunai</span>
+                    <strong id="cashValue">$0</strong>
+                </div>
+                <div class="balance-card is-bank">
+                    <span class="label">Saldo Bank</span>
+                    <strong id="bankValue">$0</strong>
+                </div>
+            </div>
+
+            <nav class="tabs" role="tablist">
+                <button class="tab is-active" type="button" data-tab="deposit">Setor</button>
+                <button class="tab" type="button" data-tab="withdraw">Tarik</button>
+                <button class="tab" type="button" data-tab="transfer">Transfer</button>
+            </nav>
+
+            <div class="panel" data-panel="deposit">
+                <label class="field">
+                    <span>Jumlah Setor</span>
+                    <input id="depositAmount" type="text" inputmode="numeric" autocomplete="off" placeholder="Contoh: 50000">
+                </label>
+                <p class="hint">Setor dari uang tunai ke saldo bank. Tanpa biaya.</p>
+                <button class="primary-button" id="depositBtn" type="button">Setor Uang</button>
+            </div>
+
+            <div class="panel" data-panel="withdraw" hidden>
+                <div class="chips" aria-label="Pilihan cepat">
+                    <button class="chip" type="button" data-amount="5000">$5,000</button>
+                    <button class="chip" type="button" data-amount="10000">$10,000</button>
+                    <button class="chip" type="button" data-amount="15000">$15,000</button>
+                    <button class="chip" type="button" data-amount="20000">$20,000</button>
+                    <button class="chip" type="button" data-amount="25000">$25,000</button>
+                    <button class="chip" type="button" data-amount="30000">$30,000</button>
+                </div>
+                <label class="field">
+                    <span>Jumlah Tarik</span>
+                    <input id="withdrawAmount" type="text" inputmode="numeric" autocomplete="off" placeholder="Contoh: 20000">
+                </label>
+                <p class="hint">Saldo bank berkurang sesuai jumlah. Kamu menerima jumlah setelah potongan 4%.</p>
+                <button class="primary-button" id="withdrawBtn" type="button">Tarik Uang</button>
+            </div>
+
+            <div class="panel" data-panel="transfer" hidden>
+                <div class="field-row">
+                    <label class="field">
+                        <span>Nomor Rekening Tujuan</span>
+                        <input id="transferAccount" type="text" inputmode="numeric" autocomplete="off" placeholder="Contoh: 123456">
+                    </label>
+                    <label class="field">
+                        <span>Jumlah</span>
+                        <input id="transferAmount" type="text" inputmode="numeric" autocomplete="off" placeholder="Contoh: 50000">
+                    </label>
+                </div>
+                <p class="hint">Penerima mendapat 96% dari jumlah (potongan 4%). Penerima harus sedang online.</p>
+                <button class="primary-button" id="transferBtn" type="button">Kirim Transfer</button>
+            </div>
+
+            <div class="notice" id="notice" role="status" aria-live="polite"></div>
+
+            <section class="activity" aria-label="Riwayat terbaru">
+                <div class="activity-head">
+                    <h2>Riwayat Terbaru</h2>
+                    <button class="ghost-button" id="refreshButton" type="button">Refresh</button>
+                </div>
+                <ul class="activity-list" id="activityList"></ul>
+                <p class="activity-empty" id="activityEmpty">Belum ada transaksi.</p>
+            </section>
+        </section>
+    </main>
+
+    <script src="js/atm.js"></script>
+</body>
+</html>

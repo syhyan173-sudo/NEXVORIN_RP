@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="id">
+<head>
+<style id="ui-auto-size">:root{--vw:19.2px;--vh:10.8px;--ui-s:1;--ui-aw:1902px;--ui-ah:736px}html,body{margin:0!important;background:transparent!important}html{width:100%!important;height:100%!important;overflow:hidden!important}body{position:fixed!important;left:0!important;top:0!important;width:var(--ui-aw)!important;height:var(--ui-ah)!important;transform:scale(var(--ui-s))!important;transform-origin:0 0!important;overflow:hidden!important}</style>
+<script id="ui-auto-size-script">(function(){
+var RW=1902,RH=736,S=1,AW=RW,AH=RH;
+function vp(){return {w:document.documentElement.clientWidth||screen.width||RW,h:document.documentElement.clientHeight||screen.height||RH};}
+function apply(){
+ var v=vp();S=(Math.min(v.w/RW,v.h/RH)||1)*1.2;AW=v.w/S;AH=v.h/S;
+ var st=document.documentElement.style;
+ st.setProperty('--ui-s',String(S));st.setProperty('--ui-aw',AW+'px');st.setProperty('--ui-ah',AH+'px');
+ st.setProperty('--vw',(AW/100)+'px');st.setProperty('--vh',(AH/100)+'px');
+}
+apply();
+window.addEventListener('resize',apply);
+try{Object.defineProperty(window,'innerWidth',{get:function(){return AW;},configurable:true});}catch(e){}
+try{Object.defineProperty(window,'innerHeight',{get:function(){return AH;},configurable:true});}catch(e){}
+function wrap(P,name){
+ var d=P&&Object.getOwnPropertyDescriptor(P,name);
+ if(!d||!d.get)return;
+ Object.defineProperty(P,name,{configurable:true,enumerable:d.enumerable,get:function(){return d.get.call(this)/S;}});
+}
+['MouseEvent','Touch'].forEach(function(n){
+ var P=window[n]&&window[n].prototype;
+ wrap(P,'clientX');wrap(P,'pageX');wrap(P,'clientY');wrap(P,'pageY');
+});
+var origRect=Element.prototype.getBoundingClientRect;
+Element.prototype.getBoundingClientRect=function(){
+ var r=origRect.call(this);
+ var l=r.left/S,t=r.top/S,w=r.width/S,h=r.height/S;
+ return {x:l,y:t,left:l,top:t,width:w,height:h,right:l+w,bottom:t+h};
+};
+})();</script>
+
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+	<meta name="color-scheme" content="dark">
+	<title>Character &amp; Spawn</title>
+	<link rel="stylesheet" href="css/charspawn.css">
+</head>
+<body>
+	<div class="stage">
+
+		<section class="screen screen-char" id="screenChar" aria-hidden="true">
+			<div class="char-left">
+				<p class="eyebrow">Character Showcase</p>
+				<h1 class="char-name" id="charName">-</h1>
+				<p class="char-sub" id="charSub">Pilih karakter untuk melihat detailnya.</p>
+
+				<div class="loc-row">
+					<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"></path><circle cx="12" cy="11" r="2.2"></circle></svg></span>
+					<div>
+						<small>Preview Location</small>
+						<b id="charLoc">-</b>
+					</div>
+				</div>
+
+				<div class="chips">
+					<div class="chip"><small>Slot</small><b id="charSlot">01</b></div>
+					<div class="chip"><small>Characters</small><b id="charCount">0/3</b></div>
+				</div>
+
+				<div class="info-grid">
+					<div class="info"><small>Job</small><b id="iJob">-</b></div>
+					<div class="info"><small>Nationality</small><b id="iOrigin">-</b></div>
+					<div class="info"><small>Bank Number</small><b id="iBank">-</b></div>
+					<div class="info"><small>Cash</small><b id="iCash">-</b></div>
+					<div class="info"><small>Birthdate</small><b id="iBirth">-</b></div>
+					<div class="info"><small>Gender</small><b id="iGender">-</b></div>
+				</div>
+
+				<button class="btn-primary" id="btnPlay" type="button">
+					<svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"></path></svg>
+					<span id="btnPlayText">PLAY CHARACTER</span>
+				</button>
+			</div>
+
+			<div class="char-right">
+				<header class="panel-head">
+					<small>Character Slots</small>
+					<b id="slotTotal">00</b>
+				</header>
+				<div class="cards" id="cards"></div>
+			</div>
+		</section>
+
+		<section class="screen screen-spawn" id="screenSpawn" aria-hidden="true">
+			<aside class="spawn-left glass">
+				<p class="eyebrow">Spawn Location</p>
+				<h2 class="spawn-name" id="spName">-</h2>
+				<p class="spawn-desc" id="spDesc"></p>
+
+				<div class="kv">
+					<small>Active Preview</small>
+					<b id="spActive">-</b>
+				</div>
+
+				<div class="kv">
+					<div>
+						<small>Slot</small>
+						<b id="spSlot">01 / 05</b>
+					</div>
+					<div class="arrows">
+						<button type="button" id="spPrev" aria-label="Sebelumnya">&#8249;</button>
+						<button type="button" id="spNext" aria-label="Berikutnya">&#8250;</button>
+					</div>
+				</div>
+
+				<button class="btn-primary btn-solid" id="btnSpawn" type="button">
+					<svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"></path></svg>
+					<span>SPAWN HERE</span>
+				</button>
+				<button class="btn-link" id="btnLast" type="button">LAST LOCATION</button>
+			</aside>
+
+			<section class="spawn-right glass">
+				<header class="panel-head">
+					<small>Location Slots</small>
+					<b id="spTotal">05</b>
+				</header>
+				<div class="spawn-list" id="spList"></div>
+			</section>
+		</section>
+
+	</div>
+	<div class="spawn-fade" id="spFade" aria-hidden="true"></div>
+
+	<script src="js/charspawn.js"></script>
+</body>
+</html>

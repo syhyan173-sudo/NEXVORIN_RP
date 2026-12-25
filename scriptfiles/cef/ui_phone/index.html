@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<style id="ui-auto-size">:root{--vw:19.2px;--vh:10.8px;--ui-s:1;--ui-aw:1902px;--ui-ah:736px}html,body{margin:0!important;background:transparent!important}html{width:100%!important;height:100%!important;overflow:hidden!important}body{position:fixed!important;left:0!important;top:0!important;width:var(--ui-aw)!important;height:var(--ui-ah)!important;transform:scale(var(--ui-s))!important;transform-origin:0 0!important;overflow:hidden!important}</style>
+<script id="ui-auto-size-script">(function(){
+var RW=1902,RH=736,S=1,AW=RW,AH=RH;
+function vp(){return {w:document.documentElement.clientWidth||screen.width||RW,h:document.documentElement.clientHeight||screen.height||RH};}
+function apply(){
+ var v=vp();S=(Math.min(v.w/RW,v.h/RH)||1)*1.2;AW=v.w/S;AH=v.h/S;
+ var st=document.documentElement.style;
+ st.setProperty('--ui-s',String(S));st.setProperty('--ui-aw',AW+'px');st.setProperty('--ui-ah',AH+'px');
+ st.setProperty('--vw',(AW/100)+'px');st.setProperty('--vh',(AH/100)+'px');
+}
+apply();
+window.addEventListener('resize',apply);
+try{Object.defineProperty(window,'innerWidth',{get:function(){return AW;},configurable:true});}catch(e){}
+try{Object.defineProperty(window,'innerHeight',{get:function(){return AH;},configurable:true});}catch(e){}
+function wrap(P,name){
+ var d=P&&Object.getOwnPropertyDescriptor(P,name);
+ if(!d||!d.get)return;
+ Object.defineProperty(P,name,{configurable:true,enumerable:d.enumerable,get:function(){return d.get.call(this)/S;}});
+}
+['MouseEvent','Touch'].forEach(function(n){
+ var P=window[n]&&window[n].prototype;
+ wrap(P,'clientX');wrap(P,'pageX');wrap(P,'clientY');wrap(P,'pageY');
+});
+var origRect=Element.prototype.getBoundingClientRect;
+Element.prototype.getBoundingClientRect=function(){
+ var r=origRect.call(this);
+ var l=r.left/S,t=r.top/S,w=r.width/S,h=r.height/S;
+ return {x:l,y:t,left:l,top:t,width:w,height:h,right:l+w,bottom:t+h};
+};
+})();</script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexvorin Phone</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="ui_ext.css">
+</head>
+<body>
+
+    <main id="phone" class="phone hidden on-home">
+
+        <img class="phone-image" src="assets/phone-home.png" draggable="false" alt="Nexvorin Phone">
+
+        <img class="phone-cam-img" src="assets/phone-cam.png" draggable="false" alt="">
+
+        <img class="wallpaper" src="assets/wallpaper.jpg" draggable="false" alt="">
+
+        <div class="home-ui home-only">
+            <div class="wcard"></div>
+            <div class="ccard"></div>
+            <span class="wc-city">Nexvorin City</span>
+            <span class="wlabel" style="left:32.4%;top:35.1%">Weather</span>
+            <span class="wlabel" style="left:68.8%;top:35.1%">Calendar</span>
+            <span class="cal-note">No more<br>events today</span>
+
+<div class="hicon" style="--x:23.2%;--y:42.1%"><div class="ico"><svg viewBox="0 0 60 60" aria-hidden="true"><defs><linearGradient id="gAir" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55d4ff"/><stop offset="1" stop-color="#1672f0"/></linearGradient></defs><rect width="60" height="60" fill="url(#gAir)"/><circle cx="30" cy="30" r="3.6" fill="#fff"/><g fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"><path d="M23.64 36.36A9 9 0 1 1 36.36 36.36"/><path d="M19.39 40.61A15 15 0 1 1 40.61 40.61"/><path d="M15.15 44.85A21 21 0 1 1 44.85 44.85"/></g></svg></div><span class="lbl">AirDrop</span></div>
+<div class="hicon" style="--x:41.2%;--y:42.1%"><div class="ico"><svg viewBox="0 0 60 60" aria-hidden="true"><defs><linearGradient id="gBank" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f63bb"/><stop offset="1" stop-color="#0a2458"/></linearGradient></defs><rect width="60" height="60" fill="url(#gBank)"/><polygon points="30,12 48,22 12,22" fill="#fff"/><rect x="12" y="24" width="36" height="3" fill="#fff"/><rect x="15" y="29" width="4" height="14" fill="#fff"/><rect x="23" y="29" width="4" height="14" fill="#fff"/><rect x="31" y="29" width="4" height="14" fill="#fff"/><rect x="39" y="29" width="4" height="14" fill="#fff"/><rect x="12" y="45" width="36" height="3" fill="#fff"/><rect x="10" y="48" width="40" height="3" fill="#fff"/></svg></div><span class="lbl">Bank</span></div>
+<div class="hicon" style="--x:59.1%;--y:42.1%"><div class="ico"><svg viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" fill="#121212"/><circle cx="30" cy="30" r="19" fill="#d71e1e"/><g fill="none" stroke="#121212" stroke-width="3" stroke-linecap="round"><path d="M18 23.5Q30 19.5 42 23.5"/><path d="M20 30.5Q30 27.2 40 30.5"/><path d="M22.5 37Q30 34.6 37.5 37"/></g></svg></div><span class="lbl">Spotify</span></div>
+<div class="hicon" style="--x:77.0%;--y:42.1%"><div class="ico"><svg viewBox="0 0 60 60" aria-hidden="true"><defs><linearGradient id="gMap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfcfe"/><stop offset="1" stop-color="#dce4ee"/></linearGradient></defs><rect width="60" height="60" fill="url(#gMap)"/><path d="M0 36L22 30V60H0Z" fill="#e0a0a0"/><rect x="38" y="0" width="22" height="20" fill="#9fd3ff"/><g fill="none" stroke="#fff" stroke-width="3.4"><path d="M-2 20L62 44"/><path d="M42 0L30 60"/></g><path d="M30 9C23.4 9 18 14.3 18 20.9C18 29.6 30 43 30 43C30 43 42 29.6 42 20.9C42 14.3 36.6 9 30 9Z" fill="#ff3b30"/><circle cx="30" cy="21" r="4.6" fill="#fff"/></svg></div><span class="lbl">GPS</span></div>
+<div class="hicon" style="--x:23.2%;--y:54.3%"><div class="ico"><svg viewBox="0 0 60 60" aria-hidden="true"><defs><linearGradient id="gTrans" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c33434"/><stop offset="1" stop-color="#8c0a0a"/></linearGradient></defs><rect width="60" height="60" fill="url(#gTrans)"/><rect x="14" y="11" width="32" height="30" rx="7" fill="#fff"/><rect x="18" y="16" width="24" height="10" rx="2.5" fill="#8c0a0a"/><circle cx="21.5" cy="33.5" r="2.6" fill="#8c0a0a"/><circle cx="38.5" cy="33.5" r="2.6" fill="#8c0a0a"/><path d="M22 41L18 48M38 41L42 48" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="18" y="44" width="24" height="3" rx="1.5" fill="#fff" opacity="0"/></svg></div><span class="lbl">Trans</span></div>
+<div class="hicon" style="--x:41.2%;--y:54.3%"><div class="ico"><svg viewBox="0 0 60 60" aria-hidden="true"><defs><linearGradient id="gYl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe45c"/><stop offset="1" stop-color="#f5b800"/></linearGradient></defs><rect width="60" height="60" fill="url(#gYl)"/><path d="M11 30L27 14H45V30L27 46Z" fill="#1c1c1e" stroke="#1c1c1e" stroke-width="2" stroke-linejoin="round"/><circle cx="38" cy="22" r="3" fill="#ffe45c"/><text x="19" y="35" font-family="Arial, sans-serif" font-weight="900" font-size="10" fill="#ffd60a">Rp</text></svg></div><span class="lbl">Yellow</span></div>
+<div class="hicon" style="--x:59.1%;--y:54.3%"><div class="ico"><svg viewBox="0 0 60 60" aria-hidden="true"><defs><linearGradient id="gCon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e2e5eb"/></linearGradient></defs><rect width="60" height="60" fill="url(#gCon)"/><rect x="48" y="0" width="4" height="60" fill="#ff3b30"/><rect x="52" y="0" width="4" height="60" fill="#c73434"/><rect x="56" y="0" width="4" height="60" fill="#0a84ff"/><circle cx="28" cy="23" r="9.5" fill="#b4b8c1"/><path d="M11 52C11 41 18 36 28 36C38 36 45 41 45 52Z" fill="#b4b8c1"/></svg></div><span class="lbl">Kontak</span></div>
+<div class="hicon" style="--x:77.0%;--y:54.3%"><div class="ico"><svg viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" fill="#000"/><g transform="translate(10.8 10.8) scale(1.6)"><path d="M18.2 2.3h3.4l-7.4 8.5 8.7 11.5h-6.8l-5.3-7-6.1 7H2.7l7.9-9L2.3 2.3h7l4.8 6.4z" fill="#fff"/></g></svg></div><span class="lbl">X</span></div>
+<div class="hicon" style="--x:23.2%;--y:66.1%"><div class="ico"><svg viewBox="0 0 60 60" aria-hidden="true"><defs><linearGradient id="gMk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb845"/><stop offset="1" stop-color="#ff7a00"/></linearGradient></defs><rect width="60" height="60" fill="url(#gMk)"/><polygon points="19,22 47,22 43,37 21,37" fill="#fff" fill-opacity=".4"/><path d="M9 15H16L21 37H43L48 22H19" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="44" r="3.4" fill="#fff"/><circle cx="42" cy="44" r="3.4" fill="#fff"/></svg></div><span class="lbl">Marketplace</span></div>
+<div class="hicon" style="--x:41.2%;--y:66.1%"><div class="ico"><svg viewBox="0 0 60 60" aria-hidden="true"><defs><linearGradient id="gCam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0f0f4"/><stop offset="1" stop-color="#c4c5cc"/></linearGradient></defs><rect width="60" height="60" fill="url(#gCam)"/><rect x="10" y="18" width="40" height="29" rx="7" fill="#1c1c1e"/><rect x="23" y="12" width="14" height="8" rx="2.5" fill="#1c1c1e"/><circle cx="30" cy="32.5" r="9.5" fill="#3a3a3d"/><circle cx="30" cy="32.5" r="6.5" fill="#0f2a4a"/><circle cx="27.5" cy="30" r="2" fill="#5b8dd6" fill-opacity=".6"/><circle cx="44" cy="23" r="2" fill="#ffd60a"/></svg></div><span class="lbl">Kamera</span></div>
+<div class="hicon" style="--x:59.1%;--y:66.1%"><div class="ico"><svg viewBox="0 0 60 60" aria-hidden="true"><defs><linearGradient id="gGal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e8e8ee"/></linearGradient></defs><rect width="60" height="60" fill="url(#gGal)"/><ellipse cx="30" cy="19" rx="6.2" ry="9.5" fill="#ff3b30" transform="rotate(0 30 30)"/><ellipse cx="30" cy="19" rx="6.2" ry="9.5" fill="#ff9500" transform="rotate(45 30 30)"/><ellipse cx="30" cy="19" rx="6.2" ry="9.5" fill="#ffcc00" transform="rotate(90 30 30)"/><ellipse cx="30" cy="19" rx="6.2" ry="9.5" fill="#c73434" transform="rotate(135 30 30)"/><ellipse cx="30" cy="19" rx="6.2" ry="9.5" fill="#5ac8fa" transform="rotate(180 30 30)"/><ellipse cx="30" cy="19" rx="6.2" ry="9.5" fill="#007aff" transform="rotate(225 30 30)"/><ellipse cx="30" cy="19" rx="6.2" ry="9.5" fill="#af52de" transform="rotate(270 30 30)"/><ellipse cx="30" cy="19" rx="6.2" ry="9.5" fill="#ff2d55" transform="rotate(315 30 30)"/></svg></div><span class="lbl">Galeri</span></div>
+<div class="hicon" style="--x:77.0%;--y:66.1%"><div class="ico"><svg viewBox="0 0 60 60" aria-hidden="true"><defs><linearGradient id="gSet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcdce1"/><stop offset="1" stop-color="#a6a7ae"/></linearGradient></defs><rect width="60" height="60" fill="url(#gSet)"/><rect x="26.5" y="5" width="7" height="10" rx="1.6" fill="#3b3b40" transform="rotate(0 30 30)"/><rect x="26.5" y="5" width="7" height="10" rx="1.6" fill="#3b3b40" transform="rotate(45 30 30)"/><rect x="26.5" y="5" width="7" height="10" rx="1.6" fill="#3b3b40" transform="rotate(90 30 30)"/><rect x="26.5" y="5" width="7" height="10" rx="1.6" fill="#3b3b40" transform="rotate(135 30 30)"/><rect x="26.5" y="5" width="7" height="10" rx="1.6" fill="#3b3b40" transform="rotate(180 30 30)"/><rect x="26.5" y="5" width="7" height="10" rx="1.6" fill="#3b3b40" transform="rotate(225 30 30)"/><rect x="26.5" y="5" width="7" height="10" rx="1.6" fill="#3b3b40" transform="rotate(270 30 30)"/><rect x="26.5" y="5" width="7" height="10" rx="1.6" fill="#3b3b40" transform="rotate(315 30 30)"/><circle cx="30" cy="30" r="16" fill="#3b3b40"/><circle cx="30" cy="30" r="6.5" fill="#c9cad0"/></svg></div><span class="lbl">Pengaturan</span></div>
+
+            <div class="home-search">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="21" y2="21"/></svg>
+                <span>Cari</span>
+            </div>
+
+            <div class="dock-glass"></div>
+<div class="hicon nolbl" style="--x:23.2%;--y:87.2%"><div class="ico"><svg viewBox="0 0 60 60" aria-hidden="true"><defs><linearGradient id="gPh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f26262"/><stop offset="1" stop-color="#a81717"/></linearGradient></defs><rect width="60" height="60" fill="url(#gPh)"/><path d="M19.5 14.5C17.4 14.5 15.6 16 15.2 18.1C13.8 25.1 17.3 34.2 25.4 41.8C33 48.9 41.8 51.6 46.2 47.3L49.6 43.9C50.8 42.7 50.8 40.8 49.6 39.6L44.4 34.4C43.2 33.2 41.3 33.2 40.1 34.4L37.5 37C33.7 35.2 27.4 29 25.4 25.2L28 22.6C29.2 21.4 29.2 19.5 28 18.3L22.8 13.1C21.6 11.9 20.5 14.5 19.5 14.5Z" fill="#fff"/></svg></div></div>
+<div class="hicon nolbl" style="--x:41.2%;--y:87.2%"><div class="ico"><svg viewBox="0 0 60 60" aria-hidden="true"><defs><linearGradient id="gVeh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b6b82"/><stop offset="1" stop-color="#2c3a50"/></linearGradient></defs><rect width="60" height="60" fill="url(#gVeh)"/><path d="M14 32V26l4-8h24l4 8v6z" fill="#fff"/><rect x="11" y="32" width="38" height="8" rx="3" fill="#fff"/><rect x="16" y="22" width="28" height="4" fill="#2c3a50" opacity=".55"/><circle cx="20" cy="41" r="4.2" fill="#1c1c1e"/><circle cx="40" cy="41" r="4.2" fill="#1c1c1e"/><circle cx="20" cy="41" r="1.6" fill="#c9cad0"/><circle cx="40" cy="41" r="1.6" fill="#c9cad0"/></svg></div></div>
+<div class="hicon nolbl" style="--x:59.1%;--y:87.2%"><div class="ico"><svg viewBox="0 0 60 60" aria-hidden="true"><defs><linearGradient id="gWa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e96262"/><stop offset="1" stop-color="#a61212"/></linearGradient></defs><rect width="60" height="60" fill="url(#gWa)"/><circle cx="30" cy="28" r="15" fill="#fff"/><polygon points="17,39 13.5,48 25,42" fill="#fff"/><path transform="translate(18.4 16.1) scale(0.36)" d="M19.5 14.5C17.4 14.5 15.6 16 15.2 18.1C13.8 25.1 17.3 34.2 25.4 41.8C33 48.9 41.8 51.6 46.2 47.3L49.6 43.9C50.8 42.7 50.8 40.8 49.6 39.6L44.4 34.4C43.2 33.2 41.3 33.2 40.1 34.4L37.5 37C33.7 35.2 27.4 29 25.4 25.2L28 22.6C29.2 21.4 29.2 19.5 28 18.3L22.8 13.1C21.6 11.9 20.5 14.5 19.5 14.5Z" fill="#a61212"/></svg></div></div>
+<div class="hicon nolbl" style="--x:77.0%;--y:87.2%"><div class="ico"><svg viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" fill="#ffffff"/><rect x="5" y="15" width="50" height="30" rx="9" fill="#ff0000"/><polygon points="25,22 25,38 39,30" fill="#fff"/></svg></div></div>
+        </div>
+
+
+        <div id="weatherTemp" class="w-temp home-only">25°</div>
+        <div id="weatherIcon" class="w-icon home-only">☀️</div>
+        <div id="weatherCond" class="w-text w-cond home-only">Mostly Sunny</div>
+        <div id="weatherHL" class="w-text w-hl home-only">H:28° L:20°</div>
+
+        <div id="calDay" class="cal-day home-only">MONDAY</div>
+        <div id="calDate" class="cal-date home-only">17</div>
+
+        <div class="hotspots home-only">
+
+            <button class="hotspot" style="--x:23.2%;--y:42.7%" onclick="openApp('AirDrop')"></button>
+            <button class="hotspot" style="--x:41.2%;--y:42.7%" onclick="openApp('Bank')"></button>
+            <button class="hotspot" style="--x:59.1%;--y:42.7%" onclick="openApp('Spotify')"></button>
+            <button class="hotspot" style="--x:77.0%;--y:42.7%" onclick="openApp('GPS')"></button>
+
+            <button class="hotspot" style="--x:23.2%;--y:54.4%" onclick="openApp('Trans')"></button>
+            <button class="hotspot" style="--x:41.2%;--y:54.4%" onclick="openApp('Yellow')"></button>
+            <button class="hotspot" style="--x:59.1%;--y:54.4%" onclick="openApp('Contacts')"></button>
+            <button class="hotspot" style="--x:77.0%;--y:54.4%" onclick="openApp('X')"></button>
+
+            <button class="hotspot" style="--x:23.2%;--y:66.1%" onclick="openApp('Marketplace')"></button>
+            <button class="hotspot" style="--x:41.2%;--y:66.1%" onclick="openApp('Camera')"></button>
+            <button class="hotspot" style="--x:59.1%;--y:66.1%" onclick="openApp('Gallery')"></button>
+            <button class="hotspot" style="--x:77.0%;--y:66.1%" onclick="openApp('Settings')"></button>
+
+            <button class="hotspot search-hotspot" style="--x:50.1%;--y:76.8%" onclick="openApp('Search')"></button>
+
+            <button class="hotspot dock-hotspot" style="--x:23.2%;--y:86.1%" onclick="openApp('Phone')"></button>
+            <button class="hotspot dock-hotspot" style="--x:41.2%;--y:86.1%" onclick="openApp('Vehicle')"></button>
+            <button class="hotspot dock-hotspot" style="--x:59.1%;--y:86.1%" onclick="openApp('WhatsApp')"></button>
+            <button class="hotspot dock-hotspot" style="--x:77.0%;--y:86.1%" onclick="openApp('YouTube')"></button>
+
+        </div>
+
+        <div id="screen" class="screen">
+
+            <section id="lock" class="lock hidden"></section>
+
+            <section id="appview" class="appview hidden">
+                <div id="appContent" class="app-content"></div>
+            </section>
+
+            <div id="banner" class="banner"><b id="bnApp">WhatsApp</b><span id="bnText"></span></div>
+
+            <div id="sb" class="statusbar">
+                <div id="sbTime" class="sb-time">00:00</div>
+                <div class="sb-island"></div>
+                <div class="sb-icons">
+                    <svg class="sb-air" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>
+                    <svg class="sb-sig" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+                    <svg class="sb-wifi" viewBox="0 0 16 12"><path d="M8 11.5l1.8-2A2.5 2.5 0 0 0 6.2 9.5zM2.5 6.2a8 8 0 0 1 11 0l-1.3 1.4a6 6 0 0 0-8.4 0zM.2 3.7a11.3 11.3 0 0 1 15.6 0l-1.3 1.4a9.4 9.4 0 0 0-13 0z"/></svg>
+                    <div class="sb-bat"><span id="sbBat">85</span></div>
+                </div>
+            </div>
+        </div>
+
+        <button id="homeBtn" class="home-btn" aria-label="Home"></button>
+
+        <div id="toast" class="toast"></div>
+
+    </main>
+
+    <script src="script.js"></script>
+    <script src="ui_ext.js"></script>
+</body>
+</html>

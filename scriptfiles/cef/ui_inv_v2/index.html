@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<style id="ui-auto-size">:root{--vw:19.2px;--vh:10.8px;--ui-s:1;--ui-aw:1902px;--ui-ah:736px}html,body{margin:0!important;background:transparent!important}html{width:100%!important;height:100%!important;overflow:hidden!important}body{position:fixed!important;left:0!important;top:0!important;width:var(--ui-aw)!important;height:var(--ui-ah)!important;transform:scale(var(--ui-s))!important;transform-origin:0 0!important;overflow:hidden!important}</style>
+<script id="ui-auto-size-script">(function(){
+var RW=1902,RH=736,S=1,AW=RW,AH=RH;
+function vp(){return {w:document.documentElement.clientWidth||screen.width||RW,h:document.documentElement.clientHeight||screen.height||RH};}
+function apply(){
+ var v=vp();S=(Math.min(v.w/RW,v.h/RH)||1)*1.2;AW=v.w/S;AH=v.h/S;
+ var st=document.documentElement.style;
+ st.setProperty('--ui-s',String(S));st.setProperty('--ui-aw',AW+'px');st.setProperty('--ui-ah',AH+'px');
+ st.setProperty('--vw',(AW/100)+'px');st.setProperty('--vh',(AH/100)+'px');
+}
+apply();
+window.addEventListener('resize',apply);
+try{Object.defineProperty(window,'innerWidth',{get:function(){return AW;},configurable:true});}catch(e){}
+try{Object.defineProperty(window,'innerHeight',{get:function(){return AH;},configurable:true});}catch(e){}
+function wrap(P,name){
+ var d=P&&Object.getOwnPropertyDescriptor(P,name);
+ if(!d||!d.get)return;
+ Object.defineProperty(P,name,{configurable:true,enumerable:d.enumerable,get:function(){return d.get.call(this)/S;}});
+}
+['MouseEvent','Touch'].forEach(function(n){
+ var P=window[n]&&window[n].prototype;
+ wrap(P,'clientX');wrap(P,'pageX');wrap(P,'clientY');wrap(P,'pageY');
+});
+var origRect=Element.prototype.getBoundingClientRect;
+Element.prototype.getBoundingClientRect=function(){
+ var r=origRect.call(this);
+ var l=r.left/S,t=r.top/S,w=r.width/S,h=r.height/S;
+ return {x:l,y:t,left:l,top:t,width:w,height:h,right:l+w,bottom:t+h};
+};
+})();</script>
+
+<meta charset="utf-8">
+<title>Inventory</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="inventory.css">
+</head>
+<body>
+<div id="app">
+
+  <section class="col left">
+    <div class="panel">
+      <div class="head">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M8 13V5a1.5 1.5 0 0 1 3 0v6m0-1V3.5a1.5 1.5 0 0 1 3 0V11m0-5a1.5 1.5 0 0 1 3 0v6m0-3a1.5 1.5 0 0 1 3 0v6a7 7 0 0 1-7 7h-1a7 7 0 0 1-5.5-2.7L4 15a1.6 1.6 0 0 1 2.4-2L8 14.5"/></svg></div>
+        <div class="t" style="text-align:right"><b>HOTBAR</b><small>Quick equip your items</small></div>
+      </div>
+      <div class="grid hot" id="hotbar"></div>
+    </div>
+
+    <div class="panel">
+      <div class="head">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="#fff" stroke="none"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="#fff" stroke="none"/></svg></div>
+        <div class="w" style="text-align:left"><small>Weight</small><b id="pw">0 / 85 KG</b></div>
+        <div class="t" style="text-align:right"><b id="pname">PLAYER</b><small>Your personal belongings</small></div>
+      </div>
+      <div class="bar"><i id="pbar"></i></div>
+      <div class="grid" id="player"></div>
+    </div>
+  </section>
+
+  <section class="col right">
+    <div class="panel">
+      <div class="head">
+        <div class="t"><b id="oname">GROUND</b><small id="osub">Other type of inventory</small></div>
+        <div class="w"><small>Weight</small><b id="ow">0.00 / 85 KG</b></div>
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 12 12 4M4 20 20 4M12 20l8-8"/></svg></div>
+      </div>
+      <div class="grid" id="other"></div>
+    </div>
+  </section>
+
+  <div id="actions">
+    <button id="btnClose">Close</button>
+    <button id="btnUse">Use</button>
+    <input id="amount" type="number" min="0" value="0" inputmode="numeric">
+    <button id="btnGive">Give</button>
+  </div>
+  <div id="toast"></div>
+</div>
+
+<div id="tip"></div>
+<div id="drag"></div>
+
+<script src="bridge.js"></script>
+<script src="inventory.js"></script>
+</body>
+</html>

@@ -1,0 +1,280 @@
+
+:root {
+    --accent: #f03f3f;
+    --accent-dim: rgba(240, 63, 63, 0.22);
+    --accent-glow: rgba(240, 63, 63, 0.55);
+    --crit: #ff4d5e;
+    --crit-glow: rgba(255, 77, 94, 0.6);
+    --panel: rgba(10, 12, 13, 0.92);
+    --panel-edge: rgba(255, 255, 255, 0.07);
+    --ink: #ffffff;
+    --muted: #b89f9f;
+    color-scheme: dark;
+}
+
+html,
+body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: transparent;
+    pointer-events: none;
+    user-select: none;
+    font-family: "Segoe UI", "Rajdhani", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+
+.kd {
+    position: fixed;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+.kd.is-on {
+    opacity: 1;
+}
+
+.vignette {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.45) 100%);
+}
+
+.vignette::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 0 90px rgba(255, 77, 94, 0.0);
+    transition: box-shadow 0.4s ease;
+}
+
+.kd.is-urgent .vignette::after {
+    box-shadow: inset 0 0 110px rgba(255, 77, 94, 0.35);
+    animation: kd-pulse 1s ease-in-out infinite;
+}
+
+@keyframes kd-pulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+
+
+.bar {
+    position: fixed;
+    left: 50%;
+    bottom: 214px;
+    width: 440px;
+    padding: 14px 18px 14px 22px;
+    background: var(--panel);
+    clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+    transform: translate(-50%, 8px);
+    transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+.bar::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.bar::after {
+    content: "";
+    position: absolute;
+    left: 22px;
+    right: 0;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(90deg, var(--accent), transparent 80%);
+}
+
+.kd.is-on .bar {
+    transform: translate(-50%, 0);
+}
+
+
+.top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ico {
+    flex: 0 0 auto;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    background: var(--accent-dim);
+    border: 1px solid var(--accent);
+    clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
+
+.heart {
+    width: 18px;
+    height: 18px;
+    fill: var(--accent);
+    filter: drop-shadow(0 0 5px var(--accent-glow));
+    animation: kd-beat 1.2s ease-in-out infinite;
+}
+
+@keyframes kd-beat { 0%, 100% { transform: scale(1); } 14% { transform: scale(1.2); } 28% { transform: scale(1); } 42% { transform: scale(1.1); } 70% { transform: scale(1); } }
+
+.info {
+    flex: 1;
+    min-width: 0;
+}
+
+.title {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+    white-space: nowrap;
+}
+
+.sub {
+    margin-top: 5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.chip {
+    min-width: 20px;
+    height: 15px;
+    padding: 0 5px;
+    display: inline-grid;
+    place-items: center;
+    font-size: 8.5px;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.chip:last-of-type {
+    color: #0a0c0d;
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.clock {
+    flex: 0 0 auto;
+    text-align: right;
+}
+
+.time {
+    font-family: "Consolas", "Roboto Mono", "Courier New", monospace;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 10px var(--accent-glow);
+}
+
+
+.monitor {
+    position: relative;
+    margin-top: 10px;
+    height: 36px;
+    overflow: hidden;
+    background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.06) 0 1px, transparent 1px 12px);
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.trace {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+}
+
+.flat {
+    stroke: var(--accent-dim);
+    stroke-width: 1.4;
+    stroke-dasharray: 3 3;
+    animation: kd-sweep 0.5s linear infinite;
+}
+
+@keyframes kd-sweep { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -6; } }
+
+.wave {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 3px var(--accent-glow));
+}
+
+.scroll {
+    animation: kd-scroll 9.0s linear infinite;
+}
+
+@keyframes kd-scroll { from { transform: translateX(0); } to { transform: translateX(-1140px); } }
+
+#clipRect {
+    transition: width 0.95s linear;
+}
+
+.head {
+    fill: #ffffff;
+    filter: drop-shadow(0 0 4px #ffffff) drop-shadow(0 0 6px var(--accent-glow));
+    transition: transform 0.95s linear;
+}
+
+
+.kd.is-urgent .bar::before,
+.kd.is-urgent .bar::after {
+    background: var(--crit);
+    box-shadow: 0 0 12px var(--crit-glow);
+}
+
+.kd.is-urgent .ico {
+    background: rgba(255, 77, 94, 0.2);
+    border-color: var(--crit);
+}
+
+.kd.is-urgent .heart {
+    fill: var(--crit);
+    filter: drop-shadow(0 0 5px var(--crit-glow));
+}
+
+.kd.is-urgent .chip:last-of-type {
+    background: var(--crit);
+    border-color: var(--crit);
+}
+
+.kd.is-urgent .time {
+    color: var(--crit);
+    text-shadow: 0 0 10px var(--crit-glow);
+    animation: kd-urgent 0.8s ease-in-out infinite;
+}
+
+@keyframes kd-urgent { 50% { opacity: 0.45; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .kd.is-urgent .vignette::after,
+    .heart,
+    .scroll,
+    .flat,
+    .kd.is-urgent .time {
+        animation: none;
+    }
+}

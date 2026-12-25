@@ -1,0 +1,23 @@
+{
+  "name": "nexvorin-ucp-bot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Discord UCP registration bot for Nexvorin Roleplay",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "deploy": "node src/deploy-commands.js",
+    "test": "node --test",
+    "check": "node --check src/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "discord.js": "^14.28.1",
+    "dotenv": "^18.0.10",
+    "mysql2": "^3.27.0"
+  }
+}

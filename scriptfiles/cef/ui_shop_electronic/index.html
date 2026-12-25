@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="id">
+<head>
+<style id="ui-auto-size">:root{--vw:19.2px;--vh:10.8px;--ui-s:1;--ui-aw:1902px;--ui-ah:736px}html,body{margin:0!important;background:transparent!important}html{width:100%!important;height:100%!important;overflow:hidden!important}body{position:fixed!important;left:0!important;top:0!important;width:var(--ui-aw)!important;height:var(--ui-ah)!important;transform:scale(var(--ui-s))!important;transform-origin:0 0!important;overflow:hidden!important}</style>
+<script id="ui-auto-size-script">(function(){
+var RW=1902,RH=736,S=1,AW=RW,AH=RH;
+function vp(){return {w:document.documentElement.clientWidth||screen.width||RW,h:document.documentElement.clientHeight||screen.height||RH};}
+function apply(){
+ var v=vp();S=(Math.min(v.w/RW,v.h/RH)||1)*1.2;AW=v.w/S;AH=v.h/S;
+ var st=document.documentElement.style;
+ st.setProperty('--ui-s',String(S));st.setProperty('--ui-aw',AW+'px');st.setProperty('--ui-ah',AH+'px');
+ st.setProperty('--vw',(AW/100)+'px');st.setProperty('--vh',(AH/100)+'px');
+}
+apply();
+window.addEventListener('resize',apply);
+try{Object.defineProperty(window,'innerWidth',{get:function(){return AW;},configurable:true});}catch(e){}
+try{Object.defineProperty(window,'innerHeight',{get:function(){return AH;},configurable:true});}catch(e){}
+function wrap(P,name){
+ var d=P&&Object.getOwnPropertyDescriptor(P,name);
+ if(!d||!d.get)return;
+ Object.defineProperty(P,name,{configurable:true,enumerable:d.enumerable,get:function(){return d.get.call(this)/S;}});
+}
+['MouseEvent','Touch'].forEach(function(n){
+ var P=window[n]&&window[n].prototype;
+ wrap(P,'clientX');wrap(P,'pageX');wrap(P,'clientY');wrap(P,'pageY');
+});
+var origRect=Element.prototype.getBoundingClientRect;
+Element.prototype.getBoundingClientRect=function(){
+ var r=origRect.call(this);
+ var l=r.left/S,t=r.top/S,w=r.width/S,h=r.height/S;
+ return {x:l,y:t,left:l,top:t,width:w,height:h,right:l+w,bottom:t+h};
+};
+})();</script>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <meta name="color-scheme" content="dark">
+    <title>Electronic Shop - Warung 3</title>
+    <link rel="stylesheet" href="css/shop.css">
+</head>
+<body>
+    <main class="overlay" id="overlay" aria-hidden="true">
+        <section class="shop-window" id="shopWindow" aria-label="Electronic Shop">
+            <header class="shop-header">
+                <div class="brand-icon" aria-hidden="true">
+                    <svg viewBox="0 0 48 48" role="presentation">
+                        <path d="M8 13h32v22H8z" fill="none" stroke="#24c9f1" stroke-width="2.7" stroke-linejoin="round"/>
+                        <path d="m15 41 9-6 9 6M24 35v-9m-8-6h16" fill="none" stroke="#24c9f1" stroke-width="2.7" stroke-linecap="round"/>
+                        <circle cx="17" cy="19" r="2" fill="#24c9f1"/><circle cx="24" cy="19" r="2" fill="#24c9f1"/><circle cx="31" cy="19" r="2" fill="#24c9f1"/>
+                    </svg>
+                </div>
+                <div class="brand-copy">
+                    <h1>Electronic Shop</h1>
+                    <p>GADGETS &amp; ELECTRONICS</p>
+                </div>
+                <div class="header-spacer"></div>
+                <button class="icon-button close-button" id="closeButton" type="button" aria-label="Tutup">×</button>
+            </header>
+
+            <div class="shop-content">
+                <section class="catalog-panel" aria-label="Katalog elektronik">
+                    <div class="catalog-meta">
+                        <span>AVAILABLE PRODUCTS</span>
+                        <span class="catalog-count" id="catalogCount">6 ITEMS</span>
+                    </div>
+                    <div class="product-grid" id="productGrid">
+                        <div class="loading-state">Memuat katalog Electronic Shop...</div>
+                    </div>
+                </section>
+
+                <aside class="cart-panel" aria-label="Keranjang belanja">
+                    <div class="cart-heading">
+                        <h2>Cart</h2>
+                        <button class="clear-button" id="clearButton" type="button" disabled>Clear Cart</button>
+                    </div>
+                    <div class="cart-list" id="cartList">
+                        <div class="empty-cart">
+                            <div class="empty-bag">▱</div>
+                            <strong>Cart is empty</strong>
+                            <span>Select a product to get started</span>
+                        </div>
+                    </div>
+                    <div class="cart-footer">
+                        <div class="summary-row">
+                            <span>Items</span>
+                            <strong id="itemCount">0</strong>
+                        </div>
+                        <div class="summary-row total-row">
+                            <span>Total</span>
+                            <strong id="totalPrice">$0</strong>
+                        </div>
+                        <div class="payment-actions">
+                            <button class="pay-button cash-button" id="payCashButton" type="button" disabled>
+                                <span class="pay-symbol">▣</span> Pay Cash
+                            </button>
+                            <button class="pay-button card-button" id="payCardButton" type="button" disabled>
+                                <span class="pay-symbol">▤</span> Pay Card
+                            </button>
+                        </div>
+                        <div class="footer-note"><span class="status-dot"></span> Secure checkout • Arunika Roleplay</div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+    </main>
+    <script src="js/shop.js"></script>
+</body>
+</html>

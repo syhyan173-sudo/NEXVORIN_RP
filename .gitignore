@@ -1,0 +1,43 @@
+# Secrets & local config
+.env
+.env.*
+!.env.example
+config.json
+scriptfiles/yt_api_key.txt
+*.pem
+*.key
+*.pfx
+
+# Archives & backups
+*.rar
+*.zip
+*.7z
+*.tar.gz
+*.bak
+*.backup
+
+# Dependencies, logs, crash dumps
+node_modules/
+logs/
+*.log
+*.dmp
+
+# Database dumps & runtime data
+db/
+*.dump
+*.sql.gz
+*.sql.zip
+
+# Build outputs & binaries
+*.amx
+*.exe
+*.dll
+*.so
+*.pak
+*.manifest
+*.db
+*.txd
+*.dff
+components/
+plugins/
+models/

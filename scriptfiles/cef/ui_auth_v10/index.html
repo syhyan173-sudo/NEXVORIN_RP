@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<style id="ui-auto-size">:root{--vw:19.2px;--vh:10.8px;--ui-s:1;--ui-aw:1902px;--ui-ah:736px}html,body{margin:0!important;background:transparent!important}html{width:100%!important;height:100%!important;overflow:hidden!important}body{position:fixed!important;left:0!important;top:0!important;width:var(--ui-aw)!important;height:var(--ui-ah)!important;transform:scale(var(--ui-s))!important;transform-origin:0 0!important;overflow:hidden!important}</style>
+<script id="ui-auto-size-script">(function(){
+var RW=1902,RH=736,S=1,AW=RW,AH=RH;
+function vp(){return {w:document.documentElement.clientWidth||screen.width||RW,h:document.documentElement.clientHeight||screen.height||RH};}
+function apply(){
+ var v=vp();S=(Math.min(v.w/RW,v.h/RH)||1)*1.2;AW=v.w/S;AH=v.h/S;
+ var st=document.documentElement.style;
+ st.setProperty('--ui-s',String(S));st.setProperty('--ui-aw',AW+'px');st.setProperty('--ui-ah',AH+'px');
+ st.setProperty('--vw',(AW/100)+'px');st.setProperty('--vh',(AH/100)+'px');
+}
+apply();
+window.addEventListener('resize',apply);
+try{Object.defineProperty(window,'innerWidth',{get:function(){return AW;},configurable:true});}catch(e){}
+try{Object.defineProperty(window,'innerHeight',{get:function(){return AH;},configurable:true});}catch(e){}
+function wrap(P,name){
+ var d=P&&Object.getOwnPropertyDescriptor(P,name);
+ if(!d||!d.get)return;
+ Object.defineProperty(P,name,{configurable:true,enumerable:d.enumerable,get:function(){return d.get.call(this)/S;}});
+}
+['MouseEvent','Touch'].forEach(function(n){
+ var P=window[n]&&window[n].prototype;
+ wrap(P,'clientX');wrap(P,'pageX');wrap(P,'clientY');wrap(P,'pageY');
+});
+var origRect=Element.prototype.getBoundingClientRect;
+Element.prototype.getBoundingClientRect=function(){
+ var r=origRect.call(this);
+ var l=r.left/S,t=r.top/S,w=r.width/S,h=r.height/S;
+ return {x:l,y:t,left:l,top:t,width:w,height:h,right:l+w,bottom:t+h};
+};
+})();</script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Nexvorin Roleplay</title>
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body class="loading-open">
+    <div class="bg-photo" aria-hidden="true"></div>
+    <div class="bg-tint" aria-hidden="true"></div>
+    <div class="bg-shade" aria-hidden="true"></div>
+    <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="crest">M</div>
+            <div class="brand-text">
+                <div class="brand-kicker">Roleplay Server</div>
+                <div class="brand-name">NEXVORIN</div>
+            </div>
+        </div>
+        <div class="top-right">
+            <a class="discord-btn" href="#">
+                <span class="discord-label">DISCORD</span>
+                <span class="discord-link">https://discord.gg/F94EunJ7SH</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="loading" id="loading">
+        <section class="core">
+            <div class="ring">
+                <div class="ring-inner">
+                    <div class="pct" id="pct">0<small>%</small></div>
+                    <div class="ring-label">MEMUAT</div>
+                </div>
+            </div>
+            <div class="caption-wrap">
+                <div class="greet">Selamat datang di <strong>Nexvorin Roleplay</strong></div>
+                <h2 class="caption in" id="caption">Menghubungkan ke server</h2>
+                <p class="subtitle in" id="subtitle">Koneksi sedang dibangun, mohon tunggu</p>
+            </div>
+        </section>
+
+        <aside class="tipcard">
+            <div class="tip-label"><span class="blink"></span>TIPS</div>
+            <p class="tip in" id="tip"></p>
+            <div class="nav-dots" id="navDots"></div>
+        </aside>
+
+        <footer class="bottombar">
+            <div class="track"><div class="fill" id="fill"></div></div>
+            <div class="meta">
+                <span><span id="status">Memuat aset</span><span class="dots"></span></span>
+                <span class="timer" id="timer">01:00</span>
+            </div>
+        </footer>
+    </main>
+
+    <section class="auth" id="auth" aria-live="polite">
+        <div class="panel">
+            <div class="panel-head">
+                <span class="badge" id="authBadge">LOGIN</span>
+                <span class="tag">// UCP</span>
+            </div>
+            <h1 id="authTitle">Selamat datang kembali</h1>
+            <p class="sub" id="authSub"></p>
+
+            <div class="field">
+                <input id="authInput" type="password" autocomplete="off" spellcheck="false" maxlength="32">
+                <button type="button" class="eye" id="toggleVis">LIHAT</button>
+            </div>
+            <p class="hint" id="authHint"></p>
+            <p class="error" id="authError"></p>
+
+            <button type="button" class="btn primary" id="authSubmit">MASUK</button>
+            <button type="button" class="btn ghost" id="authCancel">BATAL</button>
+            <p class="footnote">Jangan bagikan kata sandi kamu kepada siapa pun.</p>
+        </div>
+    </section>
+
+    <div class="ui-version" id="uiVersion">UI v12</div>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>

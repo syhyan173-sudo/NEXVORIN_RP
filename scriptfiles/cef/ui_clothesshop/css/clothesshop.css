@@ -1,0 +1,124 @@
+:root{
+  --red:#e11d2e;--red-hi:#ff4a5a;--red-lo:#6e0b16;
+  --ink:rgba(12,9,10,.88);--line:rgba(255,255,255,.14);
+  --text:#f6efef;--muted:#a89a9b;
+  --cut:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{
+  font-family:"Bahnschrift","Arial Narrow","Roboto Condensed",Impact,sans-serif;
+  color:var(--text);background:transparent;user-select:none;
+}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid var(--red-hi);outline-offset:3px}
+[hidden]{display:none!important}
+
+/* ===== Vignette: bantu keterbacaan di atas game ===== */
+.shade{position:fixed;inset:0;pointer-events:none;
+  background:
+   linear-gradient(180deg,rgba(60,4,10,.7),transparent 26%),
+   linear-gradient(0deg,rgba(8,4,5,.88),rgba(40,4,9,.35) 30%,transparent 52%)}
+.shade::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;
+  background:repeating-linear-gradient(135deg,rgba(255,60,75,.05) 0 2px,transparent 2px 14px);
+  -webkit-mask-image:linear-gradient(0deg,#000,transparent);mask-image:linear-gradient(0deg,#000,transparent)}
+
+/* ===== Tab kategori ===== */
+.menu{position:fixed;top:4.5vh;left:50%;transform:translateX(-50%);width:max-content;
+  display:flex;gap:8px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.55))}
+.cat{position:relative;isolation:isolate;display:flex;align-items:center;gap:12px;white-space:nowrap;
+  height:62px;padding:0 28px 0 22px;font-size:18px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--muted);background:var(--line);
+  clip-path:polygon(var(--cut) 0,100% 0,calc(100% - var(--cut)) 100%,0 100%);
+  transition:color .18s,transform .18s}
+.cat::before{content:"";position:absolute;inset:1px;z-index:-1;background:var(--ink);
+  clip-path:polygon(calc(var(--cut) - 1px) 0,100% 0,calc(100% - var(--cut) + 1px) 100%,0 100%);transition:background .2s}
+.cat:hover{color:var(--text)}
+.cat:hover::before{background:rgba(52,24,28,.92)}
+.cat:active{transform:scale(.97)}
+.cat svg{width:24px;height:24px}
+.cat .key{display:grid;place-items:center;width:20px;height:20px;font-size:12px;letter-spacing:0;
+  color:var(--muted);border:1px solid var(--line);border-radius:3px}
+.cat.active{color:#fff;background:var(--red-hi)}
+.cat.active::before{inset:0;background:linear-gradient(180deg,var(--red-hi) 0,var(--red) 40%,var(--red-lo));clip-path:inherit}
+.cat.active::after{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);
+  background-size:250% 100%;animation:shine 3.2s linear infinite}
+.cat.active .key{color:#fff;border-color:rgba(255,255,255,.6)}
+.cat .badge{display:grid;place-items:center;min-width:30px;height:22px;padding:0 6px;font-size:12px;font-weight:700;
+  letter-spacing:.02em;color:var(--muted);background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:3px;
+  font-variant-numeric:tabular-nums}
+.cat .badge:empty{display:none}
+.cat.active .badge{color:#fff;background:rgba(0,0,0,.22);border-color:rgba(255,255,255,.45)}
+@keyframes shine{from{background-position:150% 0}to{background-position:-100% 0}}
+
+/* ===== Tombol tutup ===== */
+.close{position:fixed;right:3vw;top:calc(4.5vh + 82px);isolation:isolate;display:inline-flex;align-items:center;gap:10px;
+  height:50px;padding:0 20px;font-size:16px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--text);background:var(--line);filter:drop-shadow(0 8px 18px rgba(0,0,0,.55));
+  clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);transition:transform .15s}
+.close::before{content:"";position:absolute;inset:1px;z-index:-1;background:var(--ink);
+  clip-path:polygon(11px 0,100% 0,calc(100% - 11px) 100%,0 100%);transition:background .15s}
+.close:hover::before{background:rgba(120,18,30,.95)}
+.close:active{transform:scale(.96)}
+.close svg{width:20px;height:20px;stroke-width:2.6}
+
+/* ===== Info item ===== */
+.info{position:fixed;left:50%;bottom:calc(6vh + 92px);transform:translateX(-50%);
+  width:min(560px,86vw);text-align:center}
+.info .cap{font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:var(--red-hi)}
+.info .name{font-size:34px;font-weight:700;letter-spacing:.03em;margin:2px 0 6px;text-shadow:0 2px 16px rgba(0,0,0,.7)}
+.info .count{font-size:18px;color:var(--muted);margin-bottom:10px;font-variant-numeric:tabular-nums}
+.info .count b{font-size:22px;color:var(--text)}
+.info .count .pageno{margin-left:14px;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.meta{display:flex;justify-content:center;gap:28px;margin-bottom:14px;font-size:15px;
+  letter-spacing:.06em;color:var(--muted)}
+.meta b{color:var(--text);font-variant-numeric:tabular-nums}
+.meta b.bad{color:var(--red-hi)}
+.seg{display:flex;gap:4px;height:9px}
+.seg i{flex:1;background:rgba(255,255,255,.16);transform:skewX(-24deg);transition:background .15s,box-shadow .15s}
+.seg i.on{background:var(--red)}
+.seg i.cur{background:#fff;box-shadow:0 0 12px var(--red-hi),0 0 22px var(--red)}
+
+/* ===== Tombol bawah ===== */
+.bar{position:fixed;left:50%;bottom:6vh;transform:translateX(-50%);display:flex;gap:10px;filter:drop-shadow(0 10px 20px rgba(0,0,0,.55))}
+.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:12px;
+  height:66px;min-width:168px;padding:0 36px;font-size:20px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  background:var(--line);
+  clip-path:polygon(18px 0,100% 0,calc(100% - 18px) 100%,0 100%);
+  transition:transform .15s,color .15s,opacity .15s}
+.btn::before{content:"";position:absolute;inset:1px;z-index:-1;background:var(--ink);
+  clip-path:polygon(17px 0,100% 0,calc(100% - 17px) 100%,0 100%);transition:background .15s}
+.btn:hover::before{background:rgba(70,26,32,.95)}
+.btn:active{transform:scale(.96)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:disabled:active{transform:none}
+.btn svg{width:22px;height:22px;stroke-width:2.6}
+.btn.confirm{min-width:250px;background:var(--red-hi)}
+.btn.confirm::before{inset:0;background:linear-gradient(180deg,var(--red-hi),var(--red) 55%,#b0101f);clip-path:inherit}
+.btn.confirm::after{content:"";position:absolute;inset:0;z-index:-1;
+  background:repeating-linear-gradient(135deg,rgba(0,0,0,.16) 0 7px,transparent 7px 14px);
+  -webkit-mask-image:linear-gradient(90deg,#000,transparent 28%,transparent 72%,#000);
+  mask-image:linear-gradient(90deg,#000,transparent 28%,transparent 72%,#000)}
+.btn.confirm:hover:not(:disabled){filter:brightness(1.12)}
+.btn.flash{animation:flash .35s}
+@keyframes flash{0%{filter:brightness(2)}100%{filter:none}}
+
+/* ===== Petunjuk tombol & toast ===== */
+.hints{position:fixed;left:50%;bottom:2vh;transform:translateX(-50%);display:flex;gap:22px;font-size:14px;color:var(--muted);white-space:nowrap}
+.hints kbd{font:inherit;font-size:12px;padding:2px 7px;margin-right:6px;border:1px solid var(--line);border-radius:3px;color:var(--text)}
+.toast{position:fixed;right:3vw;top:calc(4.5vh + 150px);min-width:240px;padding:14px 22px;font-size:17px;font-weight:600;letter-spacing:.05em;
+  background:var(--ink);border-left:5px solid var(--red-hi);box-shadow:0 0 26px rgba(225,29,46,.35);
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%);
+  opacity:0;transform:translateX(16px);transition:.25s;pointer-events:none}
+.toast.show{opacity:1;transform:none}
+
+/* ===== Animasi buka (dipicu saat menu ditampilkan) ===== */
+#ui.in .menu{animation:fromTop .4s cubic-bezier(.2,.8,.2,1)}
+#ui.in .bar,#ui.in .info{animation:fromBottom .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes fromTop{from{opacity:0;transform:translate(-50%,-30px)}}
+@keyframes fromBottom{from{opacity:0;transform:translate(-50%,30px)}}
+
+@media (max-width:1100px){.cat .key{display:none}.cat{padding:0 20px 0 18px;font-size:15px}.hints{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

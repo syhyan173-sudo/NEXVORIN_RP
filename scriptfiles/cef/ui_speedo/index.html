@@ -1,0 +1,147 @@
+
+<!doctype html>
+<html lang="id">
+<head>
+<style id="ui-auto-size">:root{--vw:19.2px;--vh:10.8px;--ui-s:1;--ui-aw:1902px;--ui-ah:736px}html,body{margin:0!important;background:transparent!important}html{width:100%!important;height:100%!important;overflow:hidden!important}body{position:fixed!important;left:0!important;top:0!important;width:var(--ui-aw)!important;height:var(--ui-ah)!important;transform:scale(var(--ui-s))!important;transform-origin:0 0!important;overflow:hidden!important}</style>
+<script id="ui-auto-size-script">(function(){
+var RW=1902,RH=736,S=1,AW=RW,AH=RH;
+function vp(){return {w:document.documentElement.clientWidth||screen.width||RW,h:document.documentElement.clientHeight||screen.height||RH};}
+function apply(){
+ var v=vp();S=(Math.min(v.w/RW,v.h/RH)||1)*1.2;AW=v.w/S;AH=v.h/S;
+ var st=document.documentElement.style;
+ st.setProperty('--ui-s',String(S));st.setProperty('--ui-aw',AW+'px');st.setProperty('--ui-ah',AH+'px');
+ st.setProperty('--vw',(AW/100)+'px');st.setProperty('--vh',(AH/100)+'px');
+}
+apply();
+window.addEventListener('resize',apply);
+try{Object.defineProperty(window,'innerWidth',{get:function(){return AW;},configurable:true});}catch(e){}
+try{Object.defineProperty(window,'innerHeight',{get:function(){return AH;},configurable:true});}catch(e){}
+function wrap(P,name){
+ var d=P&&Object.getOwnPropertyDescriptor(P,name);
+ if(!d||!d.get)return;
+ Object.defineProperty(P,name,{configurable:true,enumerable:d.enumerable,get:function(){return d.get.call(this)/S;}});
+}
+['MouseEvent','Touch'].forEach(function(n){
+ var P=window[n]&&window[n].prototype;
+ wrap(P,'clientX');wrap(P,'pageX');wrap(P,'clientY');wrap(P,'pageY');
+});
+var origRect=Element.prototype.getBoundingClientRect;
+Element.prototype.getBoundingClientRect=function(){
+ var r=origRect.call(this);
+ var l=r.left/S,t=r.top/S,w=r.width/S,h=r.height/S;
+ return {x:l,y:t,left:l,top:t,width:w,height:h,right:l+w,bottom:t+h};
+};
+})();</script>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <meta name="color-scheme" content="dark">
+    <title>Speedo HUD</title>
+    <link rel="stylesheet" href="css/speedo.css">
+    <link rel="stylesheet" href="css/speedo3.css">
+    <link rel="stylesheet" href="css/speedo4.css">
+</head>
+<body>
+    <main class="hud" id="hud" aria-hidden="true">
+
+        <svg class="gauge t1" viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+                <radialGradient id="gFace" cx="50%" cy="34%" r="72%">
+                    <stop offset="0" stop-color="#2a3150" stop-opacity="0.94"/>
+                    <stop offset="0.68" stop-color="#0d111d" stop-opacity="0.97"/>
+                    <stop offset="1" stop-color="#05070c" stop-opacity="0.99"/>
+                </radialGradient>
+
+                <linearGradient id="gHeal" x1="0" y1="1" x2="0" y2="0">
+                    <stop offset="0" stop-color="#c41212"/>
+                    <stop offset="1" stop-color="#ff8d8d"/>
+                </linearGradient>
+
+                <linearGradient id="gFuel" x1="0" y1="1" x2="0" y2="0">
+                    <stop offset="0" stop-color="#b10f2a"/>
+                    <stop offset="1" stop-color="#ff6a78"/>
+                </linearGradient>
+            </defs>
+
+            <circle class="face" cx="50" cy="47" r="37"/>
+            <circle class="face-glow" cx="50" cy="47" r="38.6"/>
+
+            <g id="ticks"></g>
+            <g id="nums"></g>
+
+            <path class="sbar-track" id="sbarTrack"/>
+            <path class="sbar" id="sbar" pathLength="100"/>
+
+            <path class="side-track" id="healTrack"/>
+            <path class="side-fill heal" id="healFill" pathLength="100"/>
+
+            <path class="side-track" id="fuelTrack"/>
+            <path class="side-fill fuel" id="fuelFill" pathLength="100"/>
+
+            <g id="needle">
+                <path class="needle-body" d="M48.6 47 L50 20 L51.4 47 Z"/>
+            </g>
+
+            <circle class="hub" cx="50" cy="47" r="3.8"/>
+            <circle class="hub-dot" cx="50" cy="47" r="1.1"/>
+        </svg>
+
+        <svg class="gauge2 t2" id="g2" viewBox="0 0 242 209" aria-hidden="true"></svg>
+
+        <div class="readout t1">
+            <div class="spd" id="spd">0</div>
+            <div class="unit">MPH</div>
+        </div>
+
+        <div class="ic ic-heal t1" id="icHeal" title="Kesehatan kendaraan">
+            <i style="background-image: url('icons/wrench.svg')"></i>
+        </div>
+
+        <div class="ic ic-engine t1" id="icEngine" title="Mesin">
+            <i style="background-image: url('icons/engine.svg')"></i>
+        </div>
+
+        <div class="ic ic-light t1" id="icLight" title="Lampu">
+            <i style="background-image: url('icons/light.svg')"></i>
+        </div>
+
+        <div class="ic ic-key t1" id="icKey" title="Kunci kendaraan">
+            <i style="background-image: url('icons/key.svg')"></i>
+        </div>
+
+        <div class="s3" id="s3" aria-hidden="true">
+            <div class="s3-num"><b id="s3Spd">0</b><span>KMH</span></div>
+            <div class="s3-bar">
+                <i id="s3Fill"></i>
+                <u style="left:68%"></u>
+                <u style="left:86%"></u>
+            </div>
+            <div class="s3-icons">
+            <div class="s3-left">
+                <span class="s3-ic" id="s3Fuel" data-ico="fuel"><span class="ico"></span><em><i id="s3FuelBar"></i></em></span>
+                <span class="s3-ic" id="s3Car" data-ico="car"><span class="ico"></span><em><i id="s3Heal"></i></em></span>
+            </div>
+            <div class="s3-right">
+                <span class="s3-ic" id="s3Light" data-ico="light"><span class="ico"></span></span>
+                <span class="s3-ic" id="s3Eng" data-ico="engine"><span class="ico"></span></span>
+                <span class="s3-ic" id="s3Belt" data-ico="belt"><span class="ico"></span></span>
+                <span class="s3-ic" id="s3Lock" data-ico="lock"><span class="ico"></span></span>
+            </div>
+            </div>
+            <div class="s3-mode">Normal [Range]</div>
+        </div>
+
+        <div class="s4" id="s4" aria-hidden="true"><svg id="s4svg" viewBox="72 60 528 270"></svg></div>
+
+        <div class="ic ic-fuel t1" id="icFuel" title="Bahan bakar">
+            <i style="background-image: url('icons/fuel.svg')"></i>
+        </div>
+
+    </main>
+
+    <script src="js/speedo2.js"></script>
+    <script src="js/speedo3.js"></script>
+    <script src="js/speedo4.js"></script>
+    <script src="js/speedo.js"></script>
+</body>
+</html>

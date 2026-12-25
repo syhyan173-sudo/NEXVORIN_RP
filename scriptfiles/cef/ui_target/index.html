@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="id">
+<head>
+<style id="ui-auto-size">:root{--vw:19.2px;--vh:10.8px;--ui-s:1;--ui-aw:1902px;--ui-ah:736px}html,body{margin:0!important;background:transparent!important}html{width:100%!important;height:100%!important;overflow:hidden!important}body{position:fixed!important;left:0!important;top:0!important;width:var(--ui-aw)!important;height:var(--ui-ah)!important;transform:scale(var(--ui-s))!important;transform-origin:0 0!important;overflow:hidden!important}</style>
+<script id="ui-auto-size-script">(function(){
+var RW=1902,RH=736,S=1,AW=RW,AH=RH;
+function vp(){return {w:document.documentElement.clientWidth||screen.width||RW,h:document.documentElement.clientHeight||screen.height||RH};}
+function apply(){
+ var v=vp();S=(Math.min(v.w/RW,v.h/RH)||1)*1.2;AW=v.w/S;AH=v.h/S;
+ var st=document.documentElement.style;
+ st.setProperty('--ui-s',String(S));st.setProperty('--ui-aw',AW+'px');st.setProperty('--ui-ah',AH+'px');
+ st.setProperty('--vw',(AW/100)+'px');st.setProperty('--vh',(AH/100)+'px');
+}
+apply();
+window.addEventListener('resize',apply);
+try{Object.defineProperty(window,'innerWidth',{get:function(){return AW;},configurable:true});}catch(e){}
+try{Object.defineProperty(window,'innerHeight',{get:function(){return AH;},configurable:true});}catch(e){}
+function wrap(P,name){
+ var d=P&&Object.getOwnPropertyDescriptor(P,name);
+ if(!d||!d.get)return;
+ Object.defineProperty(P,name,{configurable:true,enumerable:d.enumerable,get:function(){return d.get.call(this)/S;}});
+}
+['MouseEvent','Touch'].forEach(function(n){
+ var P=window[n]&&window[n].prototype;
+ wrap(P,'clientX');wrap(P,'pageX');wrap(P,'clientY');wrap(P,'pageY');
+});
+var origRect=Element.prototype.getBoundingClientRect;
+Element.prototype.getBoundingClientRect=function(){
+ var r=origRect.call(this);
+ var l=r.left/S,t=r.top/S,w=r.width/S,h=r.height/S;
+ return {x:l,y:t,left:l,top:t,width:w,height:h,right:l+w,bottom:t+h};
+};
+})();</script>
+
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+	<meta name="color-scheme" content="dark">
+	<title>Target Menu</title>
+	<link rel="stylesheet" href="css/target.css">
+</head>
+<body>
+	<main class="target" id="target" aria-hidden="true">
+
+		<svg class="fx" id="fx" aria-hidden="true">
+			<defs>
+				<linearGradient id="waveGrad" x1="0" y1="0" x2="0" y2="1">
+					<stop offset="0" stop-color="#c52222" stop-opacity="0.95"></stop>
+					<stop offset="1" stop-color="#531414" stop-opacity="0.98"></stop>
+				</linearGradient>
+				<filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+					<feGaussianBlur stdDeviation="3" result="blur"></feGaussianBlur>
+					<feMerge>
+						<feMergeNode in="blur"></feMergeNode>
+						<feMergeNode in="SourceGraphic"></feMergeNode>
+					</feMerge>
+				</filter>
+			</defs>
+			<path class="idle" id="idle1"></path>
+			<path class="idle" id="idle2"></path>
+			<path class="idle" id="idle3"></path>
+			<path class="trail" id="trail" filter="url(#glow)"></path>
+			<g id="dots"></g>
+		</svg>
+
+		<div class="eye" id="eye">
+			<span class="eye-glow"></span>
+			<svg class="eye-svg" viewBox="0 0 48 30" aria-hidden="true">
+				<defs>
+					<linearGradient id="eyeGrad" x1="0" y1="0" x2="0" y2="1">
+						<stop offset="0" stop-color="#ffffff"></stop>
+						<stop offset="1" stop-color="#f3a7a7"></stop>
+					</linearGradient>
+					<radialGradient id="irisGrad" cx="0.4" cy="0.34" r="0.7">
+						<stop offset="0" stop-color="#f7bbbb"></stop>
+						<stop offset="0.45" stop-color="#c52222"></stop>
+						<stop offset="1" stop-color="#531414"></stop>
+					</radialGradient>
+				</defs>
+				<path class="eye-lid" d="M2 15 Q24 -2 46 15 Q24 32 2 15 Z"></path>
+				<circle class="eye-iris" id="iris" cx="24" cy="15" r="8" fill="url(#irisGrad)"></circle>
+				<g id="pupil">
+					<circle cx="24" cy="15" r="3.6" fill="#100202"></circle>
+					<circle cx="25.4" cy="13.6" r="1.1" fill="#ffffff" opacity="0.9"></circle>
+				</g>
+			</svg>
+		</div>
+
+		<div class="rows">
+			<div class="slot" style="--i:0">
+				<button type="button" class="frame" id="frame1" data-slot="1">
+					<svg class="wave" id="wave1" aria-hidden="true"><path class="wave-fill" id="wf1"></path><path id="wt1"></path><path id="wb1"></path></svg>
+					<span class="frame-ico" aria-hidden="true">
+						<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg>
+					</span>
+					<span class="frame-text">
+						<span class="frame-label" id="label1">Buka</span>
+						<span class="frame-sub" id="sub1"></span>
+					</span>
+					<kbd>1</kbd>
+				</button>
+			</div>
+			<div class="slot" style="--i:1">
+				<button type="button" class="frame" id="frame2" data-slot="2">
+					<svg class="wave" id="wave2" aria-hidden="true"><path class="wave-fill" id="wf2"></path><path id="wt2"></path><path id="wb2"></path></svg>
+					<span class="frame-ico frame-ico--close ico-close-2" aria-hidden="true">
+						<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"></path></svg>
+					</span>
+					<span class="frame-ico ico-arrow-2" aria-hidden="true">
+						<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg>
+					</span>
+					<span class="frame-text">
+						<span class="frame-label" id="label2">Tutup</span>
+						<span class="frame-sub" id="sub2">Kembali tanpa aksi</span>
+					</span>
+					<kbd>2</kbd>
+				</button>
+			</div>
+			<div class="slot" style="--i:2">
+				<button type="button" class="frame" id="frame3" data-slot="3">
+					<svg class="wave" id="wave3" aria-hidden="true"><path class="wave-fill" id="wf3"></path><path id="wt3"></path><path id="wb3"></path></svg>
+					<span class="frame-ico frame-ico--close" aria-hidden="true">
+						<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"></path></svg>
+					</span>
+					<span class="frame-text">
+						<span class="frame-label" id="label3">Batal</span>
+						<span class="frame-sub" id="sub3">Tutup tanpa aksi</span>
+					</span>
+					<kbd>3</kbd>
+				</button>
+			</div>
+		</div>
+
+		<div class="hint" id="hint">Arahkan ke pilihan &middot; <kbd>1</kbd> <kbd>2</kbd> pilih &middot; <kbd>ESC</kbd> tutup</div>
+	</main>
+
+	<script src="js/target.js"></script>
+</body>
+</html>

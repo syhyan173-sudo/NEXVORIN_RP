@@ -1,0 +1,6 @@
+#include "core/factions/factions_polisi/polisi"
+#include "core/factions/factions_ems/ems"
+#include "core/factions/factions_bengkel/bengkel"
+#include "core/factions/factions_uber/uber"
+#include "core/factions/factions_pemerintah/pemerintah"
+#include "core/factions/factions_texas/texas"

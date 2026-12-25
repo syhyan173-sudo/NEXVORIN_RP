@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="id">
+<head>
+<style id="ui-auto-size">:root{--vw:19.2px;--vh:10.8px;--ui-s:1;--ui-aw:1902px;--ui-ah:736px}html,body{margin:0!important;background:transparent!important}html{width:100%!important;height:100%!important;overflow:hidden!important}body{position:fixed!important;left:0!important;top:0!important;width:var(--ui-aw)!important;height:var(--ui-ah)!important;transform:scale(var(--ui-s))!important;transform-origin:0 0!important;overflow:hidden!important}</style>
+<script id="ui-auto-size-script">(function(){
+var RW=1902,RH=736,S=1,AW=RW,AH=RH;
+function vp(){return {w:document.documentElement.clientWidth||screen.width||RW,h:document.documentElement.clientHeight||screen.height||RH};}
+function apply(){
+ var v=vp();S=(Math.min(v.w/RW,v.h/RH)||1)*1.2;AW=v.w/S;AH=v.h/S;
+ var st=document.documentElement.style;
+ st.setProperty('--ui-s',String(S));st.setProperty('--ui-aw',AW+'px');st.setProperty('--ui-ah',AH+'px');
+ st.setProperty('--vw',(AW/100)+'px');st.setProperty('--vh',(AH/100)+'px');
+}
+apply();
+window.addEventListener('resize',apply);
+try{Object.defineProperty(window,'innerWidth',{get:function(){return AW;},configurable:true});}catch(e){}
+try{Object.defineProperty(window,'innerHeight',{get:function(){return AH;},configurable:true});}catch(e){}
+function wrap(P,name){
+ var d=P&&Object.getOwnPropertyDescriptor(P,name);
+ if(!d||!d.get)return;
+ Object.defineProperty(P,name,{configurable:true,enumerable:d.enumerable,get:function(){return d.get.call(this)/S;}});
+}
+['MouseEvent','Touch'].forEach(function(n){
+ var P=window[n]&&window[n].prototype;
+ wrap(P,'clientX');wrap(P,'pageX');wrap(P,'clientY');wrap(P,'pageY');
+});
+var origRect=Element.prototype.getBoundingClientRect;
+Element.prototype.getBoundingClientRect=function(){
+ var r=origRect.call(this);
+ var l=r.left/S,t=r.top/S,w=r.width/S,h=r.height/S;
+ return {x:l,y:t,left:l,top:t,width:w,height:h,right:l+w,bottom:t+h};
+};
+})();</script>
+
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+	<meta name="color-scheme" content="dark">
+	<title>Tidak Sadarkan Diri</title>
+	<link rel="stylesheet" href="css/knockdown.css">
+</head>
+<body>
+	<main class="kd" id="kd" aria-hidden="true">
+		<div class="vignette"></div>
+
+		<section class="bar" id="bar">
+			<header class="top">
+				<div class="ico"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.1C1.6 8.7 3.3 5.5 6.6 5.5c2 0 3.5 1.2 4.4 2.6.9-1.4 2.4-2.6 4.4-2.6 3.3 0 5 3.2 3.9 5.9C19.5 15.9 12 20.5 12 20.5z"/></svg></div>
+				<div class="info">
+					<div class="title">Tidak sadarkan diri</div>
+					<div class="sub"><span class="chip">N</span> sinyal EMT &nbsp;·&nbsp; <span class="chip">ALT</span> koma cepat</div>
+				</div>
+				<div class="clock">
+					<div class="time" id="time">00:00</div>
+				</div>
+			</header>
+
+			<div class="monitor">
+				<svg class="trace" viewBox="0 0 380 40" preserveAspectRatio="none" aria-hidden="true">
+					<defs>
+						<clipPath id="clipLife"><rect id="clipRect" x="0" y="0" width="380" height="40"/></clipPath>
+					</defs>
+					<line class="flat" x1="0" y1="20.0" x2="380" y2="20.0"/>
+					<g clip-path="url(#clipLife)">
+						<g class="scroll">
+							<path class="wave" d="M0.0 20.0 L110.0 20.0 L124.0 22.4 L127.0 4.5 L131.0 29.2 L134.0 20.0 L135.7 20.0 L236.6 20.0 L241.6 16.4 L246.6 20.0 L250.6 23.4 L253.6 9.3 L257.6 26.2 L260.6 20.0 L261.1 20.0 L353.6 20.0 L358.6 16.9 L363.6 20.0 L367.6 22.1 L370.6 5.7 L374.6 26.8 L377.6 20.0 L376.8 20.0 L412.2 20.0 L417.2 17.5 L422.2 20.0 L426.2 22.6 L429.2 7.7 L433.2 26.0 L436.2 20.0 L438.9 20.0 L456.6 20.0 L470.6 23.4 L473.6 3.0 L477.6 27.3 L480.6 20.0 L486.6 20.0 L494.0 20.0 L502.0 8.3 L506.0 25.0 L510.0 20.0 L512.0 20.0 L530.4 20.0 L535.4 18.0 L540.4 20.0 L544.4 23.4 L547.4 9.2 L551.4 26.9 L554.4 20.0 L554.7 20.0 L566.3 20.0 L574.3 13.4 L578.3 25.0 L582.3 20.0 L584.3 20.0 L677.3 20.0 L691.3 22.5 L694.3 9.5 L698.3 26.3 L701.3 20.0 L704.3 20.0 L752.7 20.0 L766.7 22.0 L769.7 3.5 L773.7 27.9 L776.7 20.0 L775.8 20.0 L859.4 20.0 L873.4 22.3 L876.4 6.9 L880.4 28.6 L883.4 20.0 L882.9 20.0 L900.2 20.0 L914.2 23.2 L917.2 10.0 L921.2 30.0 L924.2 20.0 L929.1 20.0 L939.7 20.0 L944.7 16.0 L949.7 20.0 L953.7 22.4 L956.7 4.0 L960.7 27.0 L963.7 20.0 L966.8 20.0 L1034.7 20.0 L1048.7 22.0 L1051.7 9.5 L1055.7 27.5 L1058.7 20.0 L1058.4 20.0 L1140.1 20.0 L1140.0 20.0 L1250.0 20.0 L1264.0 22.4 L1267.0 4.5 L1271.0 29.2 L1274.0 20.0 L1275.7 20.0 L1376.6 20.0 L1381.6 16.4 L1386.6 20.0 L1390.6 23.4 L1393.6 9.3 L1397.6 26.2 L1400.6 20.0 L1401.1 20.0 L1493.6 20.0 L1498.6 16.9 L1503.6 20.0 L1507.6 22.1 L1510.6 5.7 L1514.6 26.8 L1517.6 20.0 L1516.8 20.0 L1552.2 20.0 L1557.2 17.5 L1562.2 20.0 L1566.2 22.6 L1569.2 7.7 L1573.2 26.0 L1576.2 20.0 L1578.9 20.0 L1596.6 20.0 L1610.6 23.4 L1613.6 3.0 L1617.6 27.3 L1620.6 20.0 L1626.6 20.0 L1634.0 20.0 L1642.0 8.3 L1646.0 25.0 L1650.0 20.0 L1652.0 20.0 L1670.4 20.0 L1675.4 18.0 L1680.4 20.0 L1684.4 23.4 L1687.4 9.2 L1691.4 26.9 L1694.4 20.0 L1694.7 20.0 L1706.3 20.0 L1714.3 13.4 L1718.3 25.0 L1722.3 20.0 L1724.3 20.0 L1817.3 20.0 L1831.3 22.5 L1834.3 9.5 L1838.3 26.3 L1841.3 20.0 L1844.3 20.0 L1892.7 20.0 L1906.7 22.0 L1909.7 3.5 L1913.7 27.9 L1916.7 20.0 L1915.8 20.0 L1999.4 20.0 L2013.4 22.3 L2016.4 6.9 L2020.4 28.6 L2023.4 20.0 L2022.9 20.0 L2040.2 20.0 L2054.2 23.2 L2057.2 10.0 L2061.2 30.0 L2064.2 20.0 L2069.1 20.0 L2079.7 20.0 L2084.7 16.0 L2089.7 20.0 L2093.7 22.4 L2096.7 4.0 L2100.7 27.0 L2103.7 20.0 L2106.8 20.0 L2174.7 20.0 L2188.7 22.0 L2191.7 9.5 L2195.7 27.5 L2198.7 20.0 L2198.4 20.0 L2280.1 20.0 L2280.0 20.0"/>
+						</g>
+					</g>
+					<circle class="head" id="head" cx="380" cy="20.0" r="3.2"/>
+				</svg>
+			</div>
+		</section>
+	</main>
+
+	<script src="js/knockdown.js"></script>
+</body>
+</html>

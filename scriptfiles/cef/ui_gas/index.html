@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<style id="ui-auto-size">:root{--vw:19.2px;--vh:10.8px;--ui-s:1;--ui-aw:1902px;--ui-ah:736px}html,body{margin:0!important;background:transparent!important}html{width:100%!important;height:100%!important;overflow:hidden!important}body{position:fixed!important;left:0!important;top:0!important;width:var(--ui-aw)!important;height:var(--ui-ah)!important;transform:scale(var(--ui-s))!important;transform-origin:0 0!important;overflow:hidden!important}</style>
+<script id="ui-auto-size-script">(function(){
+var RW=1902,RH=736,S=1,AW=RW,AH=RH;
+function vp(){return {w:document.documentElement.clientWidth||screen.width||RW,h:document.documentElement.clientHeight||screen.height||RH};}
+var UI_BOOST=1.5;
+function apply(){
+ var v=vp();S=(Math.min(v.w/RW,v.h/RH)||1)*UI_BOOST;AW=v.w/S;AH=v.h/S;
+ var st=document.documentElement.style;
+ st.setProperty('--ui-s',String(S));st.setProperty('--ui-aw',AW+'px');st.setProperty('--ui-ah',AH+'px');
+ st.setProperty('--vw',(AW/100)+'px');st.setProperty('--vh',(AH/100)+'px');
+}
+apply();
+window.addEventListener('resize',apply);
+try{Object.defineProperty(window,'innerWidth',{get:function(){return AW;},configurable:true});}catch(e){}
+try{Object.defineProperty(window,'innerHeight',{get:function(){return AH;},configurable:true});}catch(e){}
+function wrap(P,name){
+ var d=P&&Object.getOwnPropertyDescriptor(P,name);
+ if(!d||!d.get)return;
+ Object.defineProperty(P,name,{configurable:true,enumerable:d.enumerable,get:function(){return d.get.call(this)/S;}});
+}
+['MouseEvent','Touch'].forEach(function(n){
+ var P=window[n]&&window[n].prototype;
+ wrap(P,'clientX');wrap(P,'pageX');wrap(P,'clientY');wrap(P,'pageY');
+});
+var origRect=Element.prototype.getBoundingClientRect;
+Element.prototype.getBoundingClientRect=function(){
+ var r=origRect.call(this);
+ var l=r.left/S,t=r.top/S,w=r.width/S,h=r.height/S;
+ return {x:l,y:t,left:l,top:t,width:w,height:h,right:l+w,bottom:t+h};
+};
+})();</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gas Station</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:transparent;color:#f3f6fb;user-select:none;-webkit-user-select:none;
+  font-family:"Inter","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;color:inherit;border:none;background:none;cursor:pointer}
+body.preview{background:
+  radial-gradient(600px 340px at 15% 10%,rgba(77,163,255,.16),transparent 70%),
+  radial-gradient(600px 380px at 90% 95%,rgba(255,200,61,.10),transparent 70%),
+  linear-gradient(180deg,#0b0f17,#04060a)}
+
+:root{--line:rgba(255,255,255,.08);--mute:#8794aa}
+
+#root{position:fixed;left:50%;bottom:calc(1.5*var(--vh));width:min(620px,calc(97*var(--vw)));display:none;
+  transform:translate(-50%,0) scale(var(--s,1));transform-origin:50% 100%}
+#root.show{display:block}
+#root.show .shell{animation:enter .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes enter{from{opacity:0;transform:translateY(20px) scale(.98)}to{opacity:1;transform:none}}
+
+.shell{--accent:#ffc83d;--accent2:#ffe08a;--accentA:rgba(255,200,61,.5);--accentB:rgba(255,200,61,.14);
+  position:relative;border-radius:18px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(21,26,38,.95),rgba(8,10,16,.97));
+  border:1px solid var(--line);
+  box-shadow:0 30px 70px -26px #000,0 0 0 1px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.07);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.shell::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;z-index:3;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+.shell::after{content:"";position:absolute;left:0;top:0;width:100%;height:160px;pointer-events:none;
+  background:radial-gradient(420px 150px at 12% -20%,var(--accentB),transparent 70%)}
+
+.hd{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:11px 14px;
+  border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center}
+.logo{width:32px;height:32px;margin-right:10px;border-radius:10px;display:grid;place-items:center;flex-shrink:0;
+  background:linear-gradient(145deg,var(--accent),var(--accent2));box-shadow:0 8px 18px -10px var(--accent)}
+.logo svg{width:18px;height:18px}
+.name{font-size:14px;font-weight:900;letter-spacing:2.5px}
+.sub{font-size:9px;font-weight:700;letter-spacing:2px;color:var(--mute);margin-top:2px}
+.xbtn{width:30px;height:30px;border-radius:10px;font-size:12px;font-weight:700;color:var(--mute);
+  background:rgba(255,255,255,.05);border:1px solid var(--line);transition:.15s}
+.xbtn:hover{color:#fff;background:rgba(255,77,106,.18);border-color:rgba(255,77,106,.5)}
+
+.main{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,218px) minmax(0,1fr);grid-column-gap:14px;padding:12px}
+.left,.right{display:grid;grid-template-columns:minmax(0,1fr);grid-row-gap:10px;align-content:start;min-width:0}
+.card{border-radius:14px;padding:12px;background:rgba(255,255,255,.035);border:1px solid var(--line);min-width:0}
+.lbl{font-size:9px;font-weight:800;letter-spacing:1.8px;color:var(--mute);text-transform:uppercase;margin-bottom:8px}
+
+.vis{position:relative;height:138px}
+.vis svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+#gauge path{transition:stroke-dasharray .45s ease}
+#gauge circle{transition:cx .45s ease,cy .45s ease}
+.mini{display:grid;grid-template-columns:1fr 1fr;grid-column-gap:6px;margin-top:4px}
+.mini div{min-width:0;padding:7px 9px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.mini small{display:block;font-size:8px;font-weight:800;letter-spacing:1.3px;color:var(--mute)}
+.mini b{display:block;font-size:13px;font-weight:800;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini .acc{color:var(--accent)}
+
+.pays{display:grid;grid-template-columns:minmax(0,1fr);grid-row-gap:6px}
+.pm{min-width:0;display:flex;align-items:center;text-align:left;padding:8px;border-radius:12px;border:1px solid var(--line);
+  background:rgba(255,255,255,.03);transition:.18s}
+.pm:hover{background:rgba(255,255,255,.06)}
+.pm .pi{width:26px;height:26px;margin-right:7px;border-radius:8px;display:grid;place-items:center;flex-shrink:0;background:rgba(255,255,255,.07)}
+.pm .pi svg{width:15px;height:15px}
+.pm small{display:block;font-size:8px;font-weight:800;letter-spacing:1.3px;color:var(--mute)}
+.pm b{display:block;font-size:11px;font-weight:800;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pm.on{border-color:var(--accent);background:linear-gradient(180deg,var(--accentB),rgba(255,255,255,.02));box-shadow:0 8px 20px -14px var(--accent)}
+.pm.on .pi{background:var(--accent)}
+.pm.on .pi svg *{stroke:#100606}
+.pm.low b{color:#ff6b81}
+
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-column-gap:8px}
+.opt{min-width:0;position:relative;text-align:left;padding:10px 9px 9px;border-radius:12px;overflow:hidden;
+  border:1px solid var(--line);background:rgba(255,255,255,.03);transition:transform .18s,border-color .18s,box-shadow .18s,background .18s}
+.opt::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--c);opacity:0;transition:.18s}
+.opt:hover{transform:translateY(-1px);background:rgba(255,255,255,.055)}
+.opt .ic{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--c18)}
+.opt .ic svg{width:16px;height:19px}
+.opt .tag{position:absolute;right:9px;top:8px;font-size:17px;font-weight:900;color:var(--c)}
+.opt .nm{display:block;margin-top:8px;font-size:12px;font-weight:800}
+.opt .pr{display:block;margin-top:2px;font-size:10px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.opt .pr b{color:#fff;font-size:11px}
+.opt.on{border-color:var(--c);background:linear-gradient(180deg,var(--c18),rgba(255,255,255,.02));box-shadow:0 10px 22px -14px var(--c);transform:translateY(-1px)}
+.opt.on::before{opacity:1}
+
+.amt-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.amt-top .lbl{margin:0}
+.quick{display:flex}
+.chip{margin-left:5px;padding:5px 10px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.4px;color:#d8e3f3;
+  border:1px solid var(--line);background:rgba(255,255,255,.03);transition:.15s}
+.chip:hover{border-color:var(--accent);color:#fff;background:var(--accentB)}
+.chip.fn{color:#ff8da0}
+.amt-row{display:flex;align-items:center;justify-content:space-between;margin:2px 0 10px}
+.rbtn{width:42px;height:42px;border-radius:50%;font-size:21px;font-weight:500;line-height:1;
+  border:1px solid var(--line);background:rgba(255,255,255,.05);transition:.15s}
+.rbtn:hover:not(:disabled){border-color:var(--accent);color:var(--accent);box-shadow:0 0 16px -6px var(--accent)}
+.rbtn:active:not(:disabled){transform:scale(.94)}
+.rbtn:disabled{opacity:.25;cursor:default}
+.big{text-align:center;font-size:50px;font-weight:900;line-height:1;letter-spacing:-1.5px;font-variant-numeric:tabular-nums;
+  text-shadow:0 0 28px var(--accentA)}
+.big .unit{font-size:12px;letter-spacing:2.5px;color:var(--accent);margin-left:6px;text-shadow:none;font-weight:800}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+.big.pop{animation:pop .22s ease}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:6px;border-radius:6px;outline:none;margin:0;cursor:pointer;
+  background:linear-gradient(90deg,var(--accent) 0,var(--accent2) var(--p,0%),rgba(255,255,255,.09) var(--p,0%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;
+  border:4px solid var(--accent);box-shadow:0 0 0 4px rgba(255,255,255,.06),0 5px 12px rgba(0,0,0,.5)}
+input[type=range]:disabled{opacity:.3;cursor:default}
+
+.sum{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-column-gap:12px;align-items:center}
+.total{font-size:28px;font-weight:900;letter-spacing:-.8px;line-height:1.05;text-shadow:0 0 20px var(--accentA)}
+.calc{font-size:10px;color:var(--mute);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#confirm{display:flex;align-items:center;justify-content:center;height:48px;border-radius:13px;font-size:12px;font-weight:900;letter-spacing:2px;color:#100606;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 12px 24px -12px var(--accent),inset 0 1px 0 rgba(255,255,255,.45);transition:.15s}
+#confirm:hover:not(:disabled){filter:brightness(1.07);transform:translateY(-1px)}
+#confirm:active:not(:disabled){transform:scale(.98)}
+#confirm:disabled{background:#1a2232;color:#5b6a80;box-shadow:none;cursor:not-allowed}
+#confirm.bad:disabled{background:rgba(255,77,106,.16);color:#ff8da0;border:1px solid rgba(255,77,106,.4)}
+
+.toast{position:absolute;left:50%;top:58px;z-index:6;padding:8px 16px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.3px;
+  white-space:nowrap;color:#fff;background:#ff4d6a;box-shadow:0 12px 24px -12px rgba(255,77,106,.9);pointer-events:none;
+  opacity:0;transform:translate(-50%,-8px);transition:.22s}
+.toast.ok{background:#c52222;box-shadow:0 12px 24px -12px rgba(197, 34, 34,.9)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+
+.vname{font-size:13px;font-weight:900;letter-spacing:.4px;margin-bottom:3px}
+.vstats{font-size:10px;color:var(--mute);margin-bottom:6px;line-height:1.4}
+.pc{list-style:none;font-size:10px;line-height:1.5;margin:0 0 4px 0;padding:0}
+.pc li{padding-left:2px}
+.pc li::before{content:"+ ";color:#c52222;font-weight:900}
+.pc.cons li::before{content:"- ";color:#ff6b81}
+.opt.na{opacity:.32;filter:grayscale(.7)}
+.opt.na:hover{transform:none;background:rgba(255,255,255,.03)}
+.fit{display:block;font-size:8px;font-weight:800;letter-spacing:1px;color:var(--mute);margin-top:3px}
+.acts{display:flex;align-items:center;gap:8px}
+.cbtn{height:48px;padding:0 14px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:11px;font-weight:900;letter-spacing:1.5px;color:#ffb3c0;transition:.15s}
+.cbtn:hover{border-color:#ff4d6a;color:#fff;background:rgba(255,77,106,.16)}
+.cbtn[hidden],#confirm[hidden]{display:none}
+</style>
+</head>
+<body>
+
+<div id="root">
+  <div class="shell" id="shell">
+    <div class="hd">
+      <div class="brand">
+        <div class="logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#100606" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="3" width="10" height="18" rx="2"/><path d="M4 11h10"/><path d="M14 8l3 2.5V18a1.5 1.5 0 0 0 3 0V8l-3-3"/>
+          </svg>
+        </div>
+        <div>
+          <div class="name">GAS STATION</div>
+          <div class="sub">SELF SERVICE</div>
+        </div>
+      </div>
+      <button class="xbtn" data-act="close">✕</button>
+    </div>
+
+    <div class="main">
+      <div class="left">
+        <div class="card">
+          <div class="lbl">Tangki kendaraan</div>
+          <div class="vis">
+            <svg id="gauge" viewBox="0 0 260 220">
+              <defs>
+                <linearGradient id="gaugeG" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" style="stop-color:var(--accent)"/>
+                  <stop offset="1" style="stop-color:var(--accent2)"/>
+                </linearGradient>
+              </defs>
+              <path d="M49.4 205.6A114 114 0 1 1 210.6 205.6" pathLength="100" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="5" stroke-dasharray=".5 2.5"/>
+              <path d="M62.1 192.9A96 96 0 1 1 197.9 192.9" pathLength="100" fill="none" stroke="#182030" stroke-width="16" stroke-linecap="round"/>
+              <path id="arcAft" d="M62.1 192.9A96 96 0 1 1 197.9 192.9" pathLength="100" fill="none" style="stroke:var(--accent)" opacity=".38" stroke-width="16" stroke-linecap="round" stroke-dasharray="0 100"/>
+              <path id="arcCur" d="M62.1 192.9A96 96 0 1 1 197.9 192.9" pathLength="100" fill="none" stroke="url(#gaugeG)" stroke-width="16" stroke-linecap="round" stroke-dasharray="0 100" style="filter:drop-shadow(0 0 7px var(--accentA))"/>
+              <circle id="dot" cx="62.1" cy="192.9" r="6" fill="#fff" style="filter:drop-shadow(0 0 6px var(--accent))"/>
+              <text x="62" y="214" text-anchor="middle" font-size="11" font-weight="800" fill="#6f7d93">E</text>
+              <text x="198" y="214" text-anchor="middle" font-size="11" font-weight="800" fill="#6f7d93">F</text>
+              <text x="130" y="100" text-anchor="middle" font-size="10" font-weight="800" letter-spacing="3" fill="#8794aa">TANGKI</text>
+              <text id="gPct" x="130" y="142" text-anchor="middle" font-size="42" font-weight="900" fill="#fff">0%</text>
+              <text id="gSub" x="130" y="164" text-anchor="middle" font-size="12" font-weight="700" fill="#8794aa">0.0 / 60 L</text>
+            </svg>
+          </div>
+          <div class="mini">
+            <div><small>SAAT INI</small><b id="m1v">0.00 L</b></div>
+            <div><small>DITAMBAH</small><b class="acc" id="m2v">+0 L</b></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="lbl">Kendaraan</div>
+          <div class="vname" id="vName">-</div>
+          <div class="vstats" id="vStats"></div>
+          <ul class="pc" id="vPros"></ul>
+          <ul class="pc cons" id="vCons"></ul>
+        </div>
+
+        <div class="card">
+          <div class="lbl">Metode bayar</div>
+          <div class="pays">
+            <button class="pm on" id="pCash" data-act="pay" data-v="cash">
+              <span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="#dfe9f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></span>
+              <span><small>TUNAI</small><b id="cash">$0.00</b></span>
+            </button>
+            <button class="pm" id="pBank" data-act="pay" data-v="bank">
+              <span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="#dfe9f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span>
+              <span><small>BANK</small><b id="bank">$0.00</b></span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="card">
+          <div class="lbl">Jenis BBM</div>
+          <div class="opts" id="types"></div>
+        </div>
+
+        <div class="card">
+          <div class="amt-top">
+            <div class="lbl">Jumlah</div>
+            <div class="quick" id="quick"></div>
+          </div>
+          <div class="amt-row">
+            <button class="rbtn" id="minus" data-act="dec">−</button>
+            <div class="big" id="big"><span id="qval">0</span><span class="unit">L</span></div>
+            <button class="rbtn" id="plus" data-act="inc">+</button>
+          </div>
+          <input type="range" id="slider" min="0" max="0" value="0">
+        </div>
+
+        <div class="card sum">
+          <div>
+            <div class="lbl" style="margin-bottom:4px">Total bayar</div>
+            <div class="total" id="total">$0.00</div>
+            <div class="calc" id="calc">-</div>
+          </div>
+          <div class="acts"><button id="cancel" class="cbtn" data-act="cancel" hidden>BATAL</button><button id="confirm" data-act="confirm"><span id="cTxt">CONFIRM</span></button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+  </div>
+</div>
+
+<script>
+const FUELS = [
+  { id: "87", name: "Regular", color: "#ffc83d", price: 1.98 },
+  { id: "89", name: "Plus",    color: "#4da3ff", price: 2.15 },
+  { id: "91", name: "Premium", color: "#ff5470", price: 2.35 },
+  { id: "D",  name: "Diesel",  color: "#e03e3e", price: 1.85 }
+];
+let MAX_TANK = 60;
+const UI_SCALE = 0.72;
+const S = { fuel: "87", pay: "cash", qty: 0, stock: 999, vehicle: 0, bank: 0, cash: 0, mask: 15, cat: 0, speed: 0, cap: 60, name: "-", pending: false };
+
+const $ = id => document.getElementById(id);
+const fmt = n => "$" + Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const rgb = hex => { const n = parseInt(hex.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+const hexA = (hex, a) => { const c = rgb(hex); return "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + a + ")"; };
+const lighten = (hex, k) => "rgb(" + rgb(hex).map(v => Math.round(v + (255 - v) * k)).join(",") + ")";
+const fuel = () => FUELS.find(f => f.id === S.fuel);
+const maxQty = () => Math.max(0, Math.min(S.stock, Math.floor(MAX_TANK - S.vehicle)));
+const total = () => S.qty * fuel().price;
+const balance = () => (S.pay === "cash" ? S.cash : S.bank);
+let PREVIEW = false;
+let lastQty = -1;
+let toastTimer = 0;
+
+const ICON_DROP = '<svg viewBox="0 0 30 36"><path d="M15 2C15 2 3 16 3 23a12 12 0 0 0 24 0C27 16 15 2 15 2z" fill="var(--c)"/><path d="M9 23a6 6 0 0 0 6 6" stroke="#fff" stroke-opacity=".45" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+
+function emit() {
+  try {
+    if (window.cef && typeof window.cef.emit === "function") window.cef.emit.apply(window.cef, arguments);
+  } catch (e) {}
+}
+function toast(msg, type) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.className = "toast show" + (type === "ok" ? " ok" : "");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.className = "toast" + (type === "ok" ? " ok" : ""); }, 1700);
+}
+function fit() {
+  const r = $("root");
+  r.style.setProperty("--s", 1);
+  const w = r.offsetWidth, h = r.offsetHeight;
+  if (!w || !h) return;
+  r.style.setProperty("--s", Math.min(UI_SCALE, (window.innerWidth * 0.97) / w, (window.innerHeight * 0.94) / h));
+}
+
+function recIdx() {
+  let r = S.cat === 2 ? 3 : (S.speed >= 200 ? 2 : 1);
+  if (!(S.mask & (1 << r))) r = [0, 1, 2, 3].find(i => S.mask & (1 << i));
+  return r === undefined ? 0 : r;
+}
+
+function buildOptions() {
+  const w = $("types");
+  w.innerHTML = "";
+  FUELS.forEach((o, idx) => {
+    const b = document.createElement("button");
+    const ok = !!(S.mask & (1 << idx));
+    b.disabled = !ok;
+    b.classList.toggle("na", !ok);
+    b.className = "opt";
+    b.dataset.act = "fuel";
+    b.dataset.id = o.id;
+    b.style.setProperty("--c", o.color);
+    b.style.setProperty("--c18", hexA(o.color, 0.18));
+    b.innerHTML =
+      '<span class="ic">' + ICON_DROP + '</span>' +
+      '<span class="tag">' + o.id + '</span>' +
+      '<span class="nm">' + o.name + '</span>' +
+      '<span class="pr"><b>' + fmt(o.price) + '</b> / L</span>' +
+      '<span class="fit">' + (ok ? (idx === recIdx() ? "★ REKOMENDASI" : "COCOK") : "TIDAK COCOK") + '</span>';
+    w.appendChild(b);
+  });
+}
+function buildQuick() {
+  const q = $("quick");
+  q.innerHTML = "";
+  [["10", "10"], ["20", "20"], ["30", "30"], ["MAX", "max"], ["C", "c"]].forEach(it => {
+    const b = document.createElement("button");
+    b.className = "chip" + (it[0] === "C" ? " fn" : "");
+    b.textContent = it[0];
+    b.dataset.act = "q";
+    b.dataset.v = it[1];
+    q.appendChild(b);
+  });
+}
+
+function setQty(v) {
+  S.qty = Math.max(0, Math.min(v, maxQty()));
+  render();
+}
+function doConfirm() {
+  if (S.qty <= 0) return toast("Pilih jumlah liter dulu");
+  if (total() > balance()) return toast("Saldo " + (S.pay === "cash" ? "tunai" : "bank") + " tidak cukup");
+  emit("gas:confirm", FUELS.findIndex(f => f.id === S.fuel), S.qty, S.pay === "bank" ? 1 : 0);
+  if (PREVIEW) toast("Preview: nozel diambil", "ok");
+}
+
+function render() {
+  if (S.qty > maxQty()) S.qty = maxQty();
+  if (S.qty < 0) S.qty = 0;
+  const f = fuel();
+  const tot = total();
+  const short = tot > balance();
+  const max = maxQty();
+
+  const sh = $("shell");
+  sh.style.setProperty("--accent", f.color);
+  sh.style.setProperty("--accent2", lighten(f.color, 0.4));
+  sh.style.setProperty("--accentA", hexA(f.color, 0.5));
+  sh.style.setProperty("--accentB", hexA(f.color, 0.14));
+
+  const opts = document.querySelectorAll(".opt");
+  for (let i = 0; i < opts.length; i++) opts[i].classList.toggle("on", opts[i].dataset.id === S.fuel);
+
+  const curP = Math.min(1, S.vehicle / MAX_TANK);
+  const aftP = Math.min(1, (S.vehicle + S.qty) / MAX_TANK);
+  $("arcCur").style.strokeDasharray = curP * 100 + " 100";
+  $("arcCur").style.opacity = curP > 0 ? 1 : 0;
+  $("arcAft").style.strokeDasharray = aftP * 100 + " 100";
+  $("arcAft").style.opacity = aftP > 0 ? 0.38 : 0;
+  const ang = (135 + 270 * aftP) * Math.PI / 180;
+  $("dot").setAttribute("cx", (130 + 96 * Math.cos(ang)).toFixed(2));
+  $("dot").setAttribute("cy", (125 + 96 * Math.sin(ang)).toFixed(2));
+  $("gPct").textContent = Math.round(aftP * 100) + "%";
+  $("gSub").textContent = Math.min(MAX_TANK, S.vehicle + S.qty).toFixed(1) + " / " + MAX_TANK + " L";
+  $("m1v").textContent = S.vehicle.toFixed(2) + " L";
+  $("m2v").textContent = "+" + S.qty + " L";
+
+  $("qval").textContent = S.qty;
+  if (S.qty !== lastQty) {
+    const big = $("big");
+    big.classList.remove("pop");
+    void big.offsetWidth;
+    big.classList.add("pop");
+    lastQty = S.qty;
+  }
+  const sl = $("slider");
+  sl.max = max;
+  sl.value = S.qty;
+  sl.disabled = max <= 0;
+  sl.style.setProperty("--p", (max ? (S.qty / max) * 100 : 0) + "%");
+  $("minus").disabled = S.qty <= 0;
+  $("plus").disabled = S.qty >= max;
+
+  $("cash").textContent = fmt(S.cash);
+  $("bank").textContent = fmt(S.bank);
+  $("pCash").classList.toggle("on", S.pay === "cash");
+  $("pBank").classList.toggle("on", S.pay === "bank");
+  $("pCash").classList.toggle("low", S.qty > 0 && tot > S.cash);
+  $("pBank").classList.toggle("low", S.qty > 0 && tot > S.bank);
+
+  $("total").textContent = fmt(tot);
+  $("calc").textContent = f.name + " " + f.id + " · " + S.qty + " L × " + fmt(f.price);
+  const btn = $("confirm");
+  const bad = short && S.qty > 0;
+  btn.disabled = S.qty <= 0 || short;
+  btn.classList.toggle("bad", bad);
+  $("cTxt").textContent = bad ? "SALDO KURANG" : "CONFIRM";
+
+  $("cancel").hidden = !S.pending;
+  $("confirm").hidden = S.pending;
+  document.querySelectorAll(".opt").forEach(o => { o.disabled = S.pending || o.classList.contains("na"); });
+  $("minus").disabled = S.pending || S.qty <= 0;
+  $("plus").disabled = S.pending || S.qty >= max;
+  $("slider").disabled = S.pending || max <= 0;
+  if (S.pending) $("calc").textContent = "Nozel diambil. Bawa ke tangki dan tekan Y";
+}
+
+const ACT = {
+  pay:     el => { if (S.pending) return; S.pay = el.dataset.v; render(); },
+  fuel:    el => { if (S.pending) return; S.fuel = el.dataset.id; render(); },
+  dec:     () => setQty(S.qty - 1),
+  inc:     () => setQty(S.qty + 1),
+  q:       el => { const v = el.dataset.v; setQty(v === "c" ? 0 : v === "max" ? maxQty() : parseInt(v, 10)); },
+  confirm: () => doConfirm(),
+  close:   () => closeGas(),
+  cancel:  () => { if (S.pending) emit("gas:cancel"); }
+};
+let lastTouch = 0;
+function onTap(e) {
+  const el = e.target.closest ? e.target.closest("[data-act]") : null;
+  if (!el || el.disabled) return;
+  if (e.type === "touchend") { e.preventDefault(); lastTouch = Date.now(); }
+  else if (Date.now() - lastTouch < 600) return;
+  if (ACT[el.dataset.act]) ACT[el.dataset.act](el);
+}
+document.addEventListener("click", onTap);
+document.addEventListener("touchend", onTap, { passive: false });
+$("slider").addEventListener("input", e => { S.qty = parseInt(e.target.value, 10) || 0; render(); });
+window.addEventListener("resize", fit);
+
+window.FuelUI = {
+  open(data) {
+    if (data) {
+      if (data.method)                    S.pay = data.method === "bank" ? "bank" : "cash";
+      if (data.stock !== undefined)       S.stock = data.stock;
+      if (data.vehicleFuel !== undefined) S.vehicle = data.vehicleFuel;
+      if (data.bank !== undefined)        S.bank = data.bank;
+      if (data.cash !== undefined)        S.cash = data.cash;
+      if (data.fuel)                      S.fuel = data.fuel;
+      if (data.prices) FUELS.forEach(f => { if (data.prices[f.id] !== undefined) f.price = data.prices[f.id]; });
+    }
+    S.qty = 0;
+    lastQty = -1;
+    buildOptions();
+    const r = $("root");
+    r.classList.remove("show");
+    void r.offsetWidth;
+    r.classList.add("show");
+    render();
+    fit();
+  },
+  close() {
+    $("root").classList.remove("show");
+    emit("fuel:close");
+    if (PREVIEW) setTimeout(() => window.FuelUI.open(), 700);
+  },
+  setMoney(bank, cash) { S.bank = bank; S.cash = cash; render(); },
+  setStock(stock)      { S.stock = stock; render(); }
+};
+
+function describeVehicle() {
+  const pros = [], cons = [], sp = S.speed, cap = S.cap, mask = S.mask, cat = S.cat;
+  if (sp >= 200) pros.push("Akselerasi & top speed tinggi (" + sp + " km/h)");
+  else if (sp >= 170) pros.push("Performa cukup kencang (" + sp + " km/h)");
+  else cons.push("Performa standar, top speed " + sp + " km/h");
+
+  if (cap >= 80) pros.push("Tangki besar " + cap + " L, jarang isi");
+  else if (cap <= 20) cons.push("Tangki kecil " + cap + " L, sering isi");
+
+  if (mask === 8) cons.push("Hanya menerima Diesel");
+  else if (!(mask & 1)) cons.push("Tidak menerima 87 Regular");
+  if ((mask & 8) && (mask & 7)) pros.push("Bisa isi Diesel (lebih murah)");
+
+  if (cat === 1) pros.push("Serbaguna, cocok kerja & angkut");
+  if (cat === 2) { pros.push("Daya angkut berat"); cons.push("Konsumsi BBM tinggi"); }
+  if (cat === 3) pros.push("Ruang lega, cocok keluarga");
+  if (cat === 4) { pros.push("Ringan & lincah di jalan sempit"); cons.push("Tidak aman saat hujan"); }
+  if (cat === 5) cons.push("Bodi berat, boros di kota");
+  if (cat === 6) pros.push("Irit & mudah dikendarai");
+  if (cat === 7) pros.push("Kabin nyaman & mewah");
+  if (!cons.length) cons.push("Tidak ada kekurangan besar");
+  return { pros, cons };
+}
+
+function renderVehicle() {
+  $("vName").textContent = S.name;
+  const acc = FUELS.filter((f, i) => S.mask & (1 << i)).map(f => f.id).join(" · ");
+  $("vStats").textContent = "Top speed " + S.speed + " km/h · Tangki " + S.cap + " L · BBM: " + (acc || "-");
+  const d = describeVehicle();
+  $("vPros").innerHTML = d.pros.map(t => "<li>" + t + "</li>").join("");
+  $("vCons").innerHTML = d.cons.map(t => "<li>" + t + "</li>").join("");
+}
+
+function on(name, cb) {
+  try { if (window.cef && typeof window.cef.on === "function") window.cef.on(name, cb); } catch (e) {}
+}
+function unpackName(c) {
+  let s = "";
+  for (let i = 0; i < c.length; i++) {
+    for (let k = 0; k < 4; k++) {
+      const code = (c[i] >>> (8 * k)) & 255;
+      if (!code) return s;
+      s += String.fromCharCode(code);
+    }
+  }
+  return s;
+}
+function closeGas() {
+  if (S.pending) emit("gas:cancel");
+  else emit("gas:close");
+  $("root").classList.remove("show");
+}
+on("gas:open", function (model, speed, cap, mask, cat, fuelPct, cash, bank, p0, p1, p2, p3, c0, c1, c2, c3) {
+  S.speed = speed; S.cap = cap; S.mask = mask; S.cat = cat;
+  MAX_TANK = cap;
+  S.vehicle = (fuelPct / 100) * cap;
+  S.cash = cash;
+  S.bank = bank;
+  FUELS.forEach((f, i) => { f.price = [p0, p1, p2, p3][i] / 100; });
+  S.name = unpackName([c0, c1, c2, c3]);
+  S.pending = false;
+  const first = [0, 1, 2, 3].find(i => mask & (1 << i));
+  S.fuel = FUELS[first === undefined ? 0 : first].id;
+  S.pay = "cash";
+  renderVehicle();
+  window.FuelUI.open(null);
+});
+on("gas:status", function (st) {
+  S.pending = st === 1;
+  render();
+});
+(function announce(tries) {
+  emit("gas:ready");
+  if (tries > 0) setTimeout(function () { announce(tries - 1); }, 250);
+})(20);
+
+buildOptions();
+buildQuick();
+render();
+setTimeout(() => {
+  if (!window.cef) {
+    PREVIEW = true;
+    document.body.classList.add("preview");
+    S.speed = 185; S.cap = 65; S.mask = 7; S.cat = 3; S.name = "Ranger"; MAX_TANK = 65; S.vehicle = 14.5;
+    renderVehicle();
+    window.FuelUI.open();
+  }
+}, 300);
+</script>
+</body>
+</html>

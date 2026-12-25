@@ -1,0 +1,74 @@
+
+.hud.mode4 {
+    width: calc(20*var(--vw)) !important;
+    height: calc(20*var(--vw)*270/528) !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    left: auto !important;
+    top: auto !important;
+    transform-origin: 50% 50% !important;
+    transform: translate(var(--setting-x, 0px), var(--setting-y, 0px)) scale(var(--setting-scale, 1)) rotate(var(--setting-rot, 0deg)) !important;
+    --comp-x: 0px !important;
+    --comp-y: 0px !important;
+}
+.hud.mode4 .t1,
+.hud.mode4 .t2,
+.hud.mode4 .s3 { display: none !important; }
+
+.s4 {
+    display: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.55));
+}
+.hud.mode4 .s4 { display: block; }
+
+.s4 svg#s4svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    font-family: 'Montserrat', 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+.s4 .seg { fill: #2a2c31; transition: fill 0.12s ease; }
+.s4 .seg.on { fill: #ececec; }
+.s4 .seg.part { fill: #8f9298; }
+.s4 .seg.red { fill: #3a1518; }
+.s4 .seg.red.on { fill: #ff4d4f; }
+.s4 .seg.red.part { fill: #c0393c; }
+
+.s4 .s4-num { font-size: 16px; font-weight: 700; fill: #ececec; }
+.s4 .s4-num.red { fill: #ff5a5a; }
+.s4 .s4-num.ok { fill: #d63737; }
+.s4 .lbl { font-size: 14px; font-weight: 600; letter-spacing: 2px; fill: #8c9097; }
+.s4 .gear { font-size: 52px; font-weight: 700; fill: #ececec; }
+.s4 .s4-spd { font-size: 110px; font-weight: 700; fill: #ffffff; }
+.s4 .s4-name { font-size: 16px; font-weight: 600; letter-spacing: 1px; fill: #ffffff; }
+.s4 .s4-unit { font-size: 15px; font-weight: 600; letter-spacing: 2px; fill: #ffffff; }
+.s4 .odo { font-size: 18px; font-weight: 700; fill: #ffffff; }
+
+.s4 .track { fill: none; stroke: #2a2c31; stroke-width: 8; stroke-linecap: round; }
+.s4 .fuel-fill { fill: none; stroke: #d63737; stroke-width: 8; stroke-linecap: round; transition: stroke-dasharray 0.3s ease; }
+.s4 .hp-fill { fill: none; stroke: #1e9be6; stroke-width: 8; stroke-linecap: round;
+    filter: drop-shadow(0 0 4px rgba(30, 155, 230, 0.8)); transition: stroke-dasharray 0.3s ease; }
+
+.s4 .ico { fill: none; stroke: #8c9097; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.s4 .ico .f { fill: #8c9097; stroke: none; }
+.s4 .ico.on { stroke: #d63737; }
+.s4 .ico.on .f { fill: #d63737; }
+.s4 .ico.warn { stroke: #ff4d4f; }
+.s4 .ico.warn .f { fill: #ff4d4f; }
+.s4 .fuel-fill.low { stroke: #ff4d4f; }
+.s4 .ico.fuel-on { stroke: #d63737; }
+.s4 .ico.fuel-on .f { fill: #d63737; }
+.s4 .ico.hp-on { stroke: #1e9be6; }
+.s4 .ico.hp-on .f { fill: #1e9be6; }
+.s4 .ico.pulse { animation: s4blink 1s ease-in-out infinite; }
+
+@keyframes s4blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.15; }
+}
